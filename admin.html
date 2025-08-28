@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>لوحة تحكم مسئول الحضانة</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    body {background: #fff9f2; margin:0; font-family: 'Cairo', 'El Messiri', Tahoma, Arial, sans-serif;}
+    .navbar {
+      width:100%; background: linear-gradient(90deg,#ffe0c8 10%,#ffd3cb 90%);
+      border-bottom: 2px solid #ffb8b8; box-shadow: 0 2px 8px #ffe1d1;
+    }
+    .navbar-container {display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:auto;padding:8px 18px;}
+    .navbar-brand {display:flex;align-items:center;gap:8px;}
+    .navbar-logo {width:43px;height:43px; border-radius: 9px;}
+    .navbar-title {color:#f3706c;font-weight:bold;font-size:1.25rem;}
+    .navbar-links {display:flex;gap:13px;list-style:none;padding:0;margin:0;}
+    .navbar-link {text-decoration:none;color:#f3706c;font-weight:bold;font-size:1.1rem;transition:.13s;}
+    .navbar-link.active,
+    .navbar-link:hover {color:#ea4944;text-shadow:0 1px 2px #ffd6bc;}
+    @media (max-width: 650px) {
+      .navbar-container {flex-direction:column;gap:8px;padding:6px 2vw;}
+      .navbar-logo {width:36px;height:36px;}
+      .navbar-title {font-size:1.05rem;}
+      .navbar-link {font-size:.96rem;}
+    }
+    .admin-container {
+      background: #fffdfa;
+      border-radius: 18px;
+      box-shadow: 0 4px 16px #ffb8b8aa;
+      max-width: 1150px;
+      margin: 36px auto 36px auto;
+      padding: 36px 28px 22px 28px;
+    }
+    .admin-title {
+      color: #f3706c;
+      font-size: 2.1rem;
+      font-weight: bold;
+      margin-bottom: 24px;
+      letter-spacing: 1px;
+      text-align: center;
+      text-shadow: 0 2px 8px #ffe8c5;
+    }
+    .logout-btn-bar {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .logout-btn {
+      background: linear-gradient(90deg,#ffaf7b 0%,#ffc3a0 100%);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 38px;
+      font-size: 1.17rem;
+      font-family: 'El Messiri','Cairo','Tahoma',sans-serif;
+      cursor: pointer;
+      font-weight:bold;
+      margin-top: 2px;
+      box-shadow: 0 1px 7px #ffd6bc99;
+      transition: background .16s;
+      margin-bottom: 5px;
+    }
+    .logout-btn:hover {
+      background: linear-gradient(90deg,#f3706c 0%,#ffb8b8 100%);
+      color: #fff;
+    }
+    .login-box {
+      background: #ffefeb;
+      border-radius: 12px;
+      padding: 22px 22px 12px 22px;
+      max-width: 350px;
+      margin: 0 auto 30px auto;
+      box-shadow: 0 1px 6px #fdc8b9b6;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+    .login-box input {
+      padding: 9px;
+      margin-bottom: 10px;
+      border-radius: 7px;
+      border: 1px solid #fcb69f;
+      width: 94%;
+      font-size: 1.08rem;
+      text-align: center;
+      background: #fffdfa;
+      transition: box-shadow 0.15s;
+    }
+    .login-box input:focus { box-shadow: 0 0 6px #ffb8b8aa; outline:none; }
+    .login-box button {
+      background: linear-gradient(90deg,#ffaf7b 0%,#ffc3a0 100%);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 24px;
+      font-size: 1.07rem;
+      font-family: 'El Messiri','Cairo','Tahoma',sans-serif;
+      cursor: pointer;
+      margin-bottom: 10px;
+      font-weight:bold;
+    }
+    .login-box button:hover {
+      background: linear-gradient(90deg,#f3706c 0%,#ffb8b8 100%);
+    }
+    .stats-grid {
+      display: flex; flex-wrap: wrap; gap:20px; justify-content: center; align-items: stretch;
+      margin-bottom: 32px;
+    }
+    .stat-card {
+      background: linear-gradient(135deg,#fff3e5 60%,#fff8ee 100%);
+      border-radius: 14px;
+      box-shadow: 0 2px 8px #ffe5d1;
+      padding: 24px 26px 18px 26px;
+      min-width: 160px;
+      flex:1 1 200px;
+      text-align:center;
+      margin-bottom:6px;
+      border: 2px solid #ffe1d1;
+      position:relative;
+    }
+
+    .stat-card1 {
+      background-color: #e6cf00;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px #ffe5d1;
+      padding: 24px 26px 18px 26px;
+      min-width: 160px;
+      flex:1 1 200px;
+      text-align:center;
+      margin-bottom:6px;
+      border: 2px solid #ffe1d1;
+      position:relative;
+    }
+    .stat-icon {
+      font-size: 2.2rem; margin-bottom:8px;color:#ff8d2b;
+      text-shadow:0 1px 5px #ffd2a6;
+    }
+    .stat-title {
+      color: #f3706c;
+      font-weight: bold;
+      font-size: 1.13rem;
+      margin-bottom: 7px;
+    }
+    .stat-value {
+      color: #2a5d34;
+      font-weight: bold;
+      font-size: 1.63rem;
+      margin-bottom: 2px;
+      letter-spacing:1px;
+    }
+    .stat-caption {
+      color: #8a8a8a; font-size: .98rem; margin-top: 3px;
+    }
+    .days-buttons-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 18px;
+      margin-bottom: 19px;
+      justify-content: flex-start;
+      padding-bottom: 3px;
+      scrollbar-width: thin;
+      scrollbar-color: #ffb8b8 #ffe8c5;
+      align-items: center;
+      padding-top: 8px;
+    }
+    .days-buttons-bar::-webkit-scrollbar {
+      height: 7px;
+    }
+    .days-buttons-bar::-webkit-scrollbar-thumb {
+      background: #ffb8b8;
+      border-radius: 4px;
+    }
+    .days-buttons-bar::-webkit-scrollbar-track {
+      background: #ffe8c5;
+      border-radius: 4px;
+    }
+    .day-btn {
+      background: linear-gradient(120deg,#fff3e5 60%,#ffe1d1 100%);
+      color: #f3706c;
+      font-weight: bold;
+      border-radius: 16px;
+      border: 3px solid #ffd6bc;
+      box-shadow: 0 4px 12px #ffd2a6aa;
+      padding: 18px 38px;
+      font-size: 1.27rem;
+      cursor: pointer;
+      outline: none;
+      transition: background .18s,border-color .18s,color .18s,box-shadow .18s;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      min-width: 160px;
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      letter-spacing: 1px;
+    }
+    .day-btn.selected,
+    .day-btn:hover {
+      background: linear-gradient(120deg,#ffb8b8 10%,#ffe1d1 90%);
+      color: #ea4944;
+      border-color: #fa8e48;
+      box-shadow: 0 6px 18px #fa8e48cc;
+      font-size: 1.34rem;
+      z-index: 1;
+    }
+    .day-btn .day-count {
+      display: inline-block;
+      background: #ffb8b8;
+      color: #fff;
+      font-weight: bold;
+      border-radius: 50%;
+      padding: 4px 12px;
+      font-size: 1.09rem;
+      margin-right: 10px;
+      box-shadow: 0 2px 8px #ffd6bc99;
+    }
+    @media (max-width: 900px) {
+      .day-btn {
+        padding: 12px 20px;
+        font-size: 1.12rem;
+        min-width: 110px;
+      }
+      .days-buttons-bar {gap:11px;}
+    }
+    @media (max-width: 650px) {
+      .admin-container {padding: 8px 1vw 5vw 1vw;}
+      .admin-title {font-size:1.15rem;}
+      .stats-grid {gap:8px;}
+      .days-buttons-bar {gap:7px; padding-top: 3px;}
+      .day-btn {font-size: 0.92rem; padding: 9px 8px;}
+      .day-btn .day-count {font-size: 0.92rem; margin-right: 5px;}
+      .day-btn.selected {font-size: 1rem;}
+      .day-btn {min-width: 90px;}
+      .day-selected-container {padding:8px 4px 8px 4px;}
+      #invoiceModal .modal-box {padding: 12px 2vw;}
+    }
+    .day-selected-container {
+      background: #ffefeb;
+      border-radius: 15px;
+      box-shadow: 0 2px 8px #ffc2b7a4;
+      padding: 18px 14px 8px 11px;
+      margin-bottom: 18px;
+      min-width: 250px;
+      border: 2px solid #ffd6bc;
+      position: relative;
+      transition: box-shadow .18s, border-color .18s;
+    }
+    .day-selected-title {
+      color: #f3706c;
+      font-weight: bold;
+      font-size: 1.19rem;
+      margin-bottom: 7px;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .day-selected-invs-list {
+      margin: 0; padding: 0; list-style: none;
+    }
+    .day-invoice-item {
+      background: #fffdfa;
+      border-radius: 10px;
+      border: 1.3px solid #ffd6bc;
+      margin-bottom: 12px;
+      padding: 11px 8px 7px 8px;
+      box-shadow: 0 1px 4px #ffe2d1;
+      position: relative;
+      transition: box-shadow .12s;
+    }
+    .day-invoice-item:hover { box-shadow:0 2px 20px #ffb8b855; }
+    .day-invoice-title {
+      font-weight: bold; color: #f3706c; font-size: 1.03rem; margin-bottom: 2px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .day-invoice-info {
+      font-size: .99rem; margin-bottom: 2px; color: #4a7f2c;
+    }
+    .day-invoice-actions {
+      margin-top: 2px;
+    }
+    .action-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 1.02rem;
+      margin: 2px 0 2px 4px;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .edit-btn {
+      background: #ffecc9;
+      color: #b47900;
+    }
+    .edit-btn:hover {
+      background: #ffe19a;
+    }
+    .delete-btn {
+      background: #ffe5e5;
+      color: #cc0033;
+    }
+    .delete-btn:hover {
+      background: #ffb8b8;
+      color: #fff;
+    }
+    .show-btn {
+      background: #daf6ff;
+      color: #146fa8;
+    }
+    .show-btn:hover {
+      background: #a9e3ff;
+      color: #0e4a75;
+    }
+    #invoiceModal {
+      display:none; position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,0.3);z-index:110;align-items:center;justify-content:center;
+    }
+    #invoiceModal .modal-box {
+      background:#fff;border-radius:16px;padding:24px 18px;max-width:410px;width:97vw;margin:auto;box-shadow:0 4px 24px #ffb8b8aa;text-align:right;position:relative;
+      direction: rtl;
+      overflow-x:auto;
+    }
+    .modal-close-btn {
+      position:absolute;top:8px;left:8px;font-size:1.1rem;background:#fff4f4;color:#e44d26;border:none;border-radius:8px;padding:4px 15px;cursor:pointer;font-weight:bold;
+    }
+    .invoice-modal-title {color:#f3706c;font-size:1.16rem;font-weight:bold;margin-bottom:10px;}
+    .invoice-modal-section {margin-bottom:10px;}
+    .invoice-modal-row {margin-bottom:4px;}
+    .invoice-modal-label {color:#4a7f2c;font-weight:bold;}
+    .invoice-modal-value {color:#222;font-weight:normal;}
+    .invoice-modal-children-list {margin: 0 0 0 0; padding: 0; list-style: none;}
+    .invoice-modal-child {
+      background:#fffdfa;border:1px solid #ffd6bc;border-radius:9px;padding:7px 8px;margin-bottom:7px;font-size:.97rem;
+    }
+    /* تعديل الفاتورة */
+    #editInvoiceModal {
+      display:none; position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,0.34);z-index:120;align-items:center;justify-content:center;
+    }
+    #editInvoiceModal .modal-box {
+      background:#fff;border-radius:16px;padding:22px 16px;max-width:900px;width:98vw;margin:auto;box-shadow:0 4px 24px #ffb8b8aa;text-align:right;position:relative;
+      direction: rtl;
+      overflow-x:auto;
+    }
+    .edit-modal-title {color:#f3706c;font-size:1.14rem;font-weight:bold;margin-bottom:8px;}
+    .edit-modal-section {margin-bottom:10px;}
+    .edit-modal-row {margin-bottom:7px;}
+    .edit-modal-label {color:#4a7f2c;font-weight:bold;}
+    .edit-modal-value {color:#222;font-weight:normal;}
+    .edit-modal-input {padding:7px;margin-bottom:7px;border-radius:7px;border:1px solid #fcb69f;width:94%;font-size:1rem;text-align:right;background:#fffdfa;}
+    .edit-modal-actions {margin-top:10px;text-align:left;}
+    .edit-modal-btn {
+      border:none;background:linear-gradient(90deg,#ffaf7b 0%,#ffc3a0 100%);color:#fff;border-radius:9px;padding:8px 18px;font-size:1.06rem;cursor:pointer;font-weight:bold;margin-left:7px;
+    }
+    .edit-modal-btn:hover { background:linear-gradient(90deg,#f3706c 0%,#ffb8b8 100%);}
+    .edit-cancel-btn {background:#ffd6bc;color:#b47900;}
+    .edit-cancel-btn:hover {background:#ffe1d1;color:#ea4944;}
+    .edit-modal-children-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 20px;
+      margin-bottom: 12px;
+    }
+    .edit-modal-child-row {
+      background: #fffdfa;
+      border-radius: 8px;
+      border: 1px solid #ffd6bc;
+      padding: 10px 12px 8px 12px;
+      margin-bottom: 8px;
+      min-width: 250px;
+      max-width: 315px;
+      flex: 1 1 300px;
+      box-sizing: border-box;
+      box-shadow: 0 1px 6px #ffd6bc55;
+    }
+    .edit-modal-child-label {color:#f3706c;font-weight:bold;margin-bottom:3px;display:block;}
+    .edit-modal-child-input { width:98%;border-radius:6px;padding:6px;margin-bottom:4px;border:1px solid #ffd6bc;}
+    @media (max-width:900px) {
+      #editInvoiceModal .modal-box {max-width:99vw;}
+      .edit-modal-children-flex {gap:8px 7px;}
+      .edit-modal-child-row {min-width: 160px; max-width: 97vw; padding:7px 5px;}
+    }
+    @media (max-width:650px) {
+      .edit-modal-child-row {min-width: 120px;}
+      #editInvoiceModal .modal-box {padding: 8px 2px;}
+    }
+    .footer {
+      background: linear-gradient(90deg,#ffe0c8 20%,#ffd3cb 80%);
+      border-top: 2px solid #ffb8b8;
+      padding: 16px 0 10px 0;
+      margin-top: 38px;
+      text-align: center;
+      color: #c1645a;
+      font-size: 1.05rem;
+      box-shadow: 0 -2px 8px #ffe1d1;
+      width: 100%;
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 100;
+    }
+    .footer-dev {
+      color: #fa8e48;
+      font-size: .92rem;
+      letter-spacing: .5px;
+    }
+    #pwModal {
+      display:none; position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,0.3);z-index:99;align-items:center;justify-content:center;
+    }
+    #pwModal .pw-modal-box {
+      background:#fff;border-radius:12px;padding:20px 20px;max-width:320px;margin:auto;box-shadow:0 4px 16px #ffb8b8aa;text-align:center;
+    }
+
+    .installment-search-box {
+      background: #ffefeb;
+      border-radius: 13px;
+      padding: 18px;
+      max-width: 400px;
+      margin: 22px auto 0 auto;
+      box-shadow: 0 1px 7px #ffd6bc55;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+    .installment-search-title {
+      font-weight:bold;
+      color:#f3706c;
+      margin-bottom:10px;
+      font-size:1.08rem;
+    }
+    .installment-search-form input {
+      padding: 9px;
+      margin-bottom: 10px;
+      border-radius: 7px;
+      border: 1px solid #fcb69f;
+      width: 80%;
+      font-size: 1.08rem;
+      text-align: center;
+      background: #fffdfa;
+      transition: box-shadow 0.15s;
+    }
+    .installment-search-form button {
+      background: linear-gradient(90deg,#ffaf7b 0%,#ffc3a0 100%);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 22px;
+      font-size: 1.06rem;
+      font-family: 'El Messiri','Cairo','Tahoma',sans-serif;
+      cursor: pointer;
+      margin-bottom: 10px;
+      font-weight:bold;
+    }
+    .installment-search-form button:hover {
+      background: linear-gradient(90deg,#f3706c 0%,#ffb8b8 100%);
+    }
+    .installment-modal {
+      display: none;
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      background: rgba(0,0,0,0.33);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+    }
+    .installment-modal-box {
+      background: #fff;
+      border-radius: 18px;
+      padding: 34px 24px;
+      max-width: 420px;
+      width: 97vw;
+      margin: auto;
+      box-shadow: 0 4px 24px #ffb8b8aa;
+      text-align: right;
+      position: relative;
+      direction: rtl;
+      overflow-x: auto;
+      animation: fadeIn .3s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(.93);}
+      to   { opacity: 1; transform: scale(1);}
+    }
+    .installment-modal-title {
+      color: #f3706c;
+      font-size: 1.18rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .installment-modal-close-btn {
+      position: absolute;top:8px;left:8px;font-size:1.1rem;background:#ffe1d1;color:#ea4944;border:none;border-radius:8px;padding:4px 15px;cursor:pointer;font-weight:bold;
+    }
+    .installment-detail-row {
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+      color: #754d19;
+    }
+    .installment-checkbox-row {
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 1.04rem;
+      color: #4a7f2c;
+      background: #fffdfa;
+      border-radius: 7px;
+      padding: 7px 10px;
+      border: 1px solid #ffd6bc;
+      box-shadow: 0 1px 5px #ffd6bc44;
+      transition: background .15s;
+    }
+    .installment-checkbox-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: #f3706c;
+      margin-left: 6px;
+      cursor: pointer;
+    }
+    .installment-checkbox-row input[type="checkbox"]:disabled {
+      accent-color: #bbb;
+      cursor: not-allowed;
+    }
+    .installment-checkbox-row.paid {
+      background: #e7ffe7;
+      color: #999;
+      border: 1px solid #b7eeb7;
+    }
+    .installment-checkbox-row label {
+      font-weight: bold;
+      color: inherit;
+    }
+    .installment-modal-save-btn {
+      background: linear-gradient(90deg,#ffaf7b 0%,#ffc3a0 100%);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 28px;
+      font-size: 1.09rem;
+      cursor: pointer;
+      font-family: 'El Messiri','Cairo','Tahoma',sans-serif;
+      font-weight:bold;
+      margin-top: 16px;
+      margin-bottom: 4px;
+      box-shadow: 0 1px 7px #ffd6bc99;
+      transition: background .16s;
+    }
+    .installment-modal-save-btn:disabled {
+      background: #ffd6bc;
+      color: #fff;
+      cursor: not-allowed;
+    }
+    .installment-modal-save-btn:hover {
+      background: linear-gradient(90deg,#f3706c 0%,#ffb8b8 100%);
+      color: #fff;
+    }
+    .installment-modal-error {
+      color: red;
+      font-size: 0.97rem;
+      margin-top: 6px;
+      margin-bottom: 2px;
+    }
+    .installment-modal-success {
+      color: #2a5d34;
+      font-size: 1.07rem;
+      margin-top: 7px;
+      margin-bottom: 2px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .installment-details-btn {
+    background: linear-gradient(90deg,#4fc1e8 0%,#43e97b 100%);
+    color: #fff;
+    font-size: 1.08rem;
+    border: none;
+    border-radius: 9px;
+    padding: 8px 24px;
+    font-family: 'El Messiri','Cairo','Tahoma',sans-serif;
+    box-shadow: 0 2px 8px #b2ebc7aa;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 7px 0 2px 0;
+    transition: background .18s, color .18s;
+    outline: none;
+  }
+  .installment-details-btn:hover, .installment-details-btn:focus {
+    background: linear-gradient(90deg,#21e2ad 0%,#4fc1e8 100%);
+    color: #fff;
+    box-shadow: 0 4px 14px #43e97b44;
+  }
+
+  .service-table-container {
+      background: #fffdfa;
+      border-radius: 15px;
+      box-shadow: 0 2px 10px #ffd6bc44;
+      margin: 24px 0 22px 0;
+      padding: 18px 2vw 14px 2vw;
+      overflow-x: auto;
+    }
+    table.service-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fffdfa;
+    }
+    table.service-table th, table.service-table td {
+      border: 1px solid #ffd6bc;
+      padding: 10px 4px;
+      font-size: 1.03rem;
+      text-align: center;
+    }
+    table.service-table th {
+      background: #ffe8c5;
+      color: #fa8e48;
+    }
+    table.service-table tr:last-child td {
+      background: #ffe1d1;
+      font-weight: bold;
+    }
+    .action-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 1.02rem;
+      margin: 2px 0 2px 4px;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .edit-btn {
+      background: #ffecc9;
+      color: #b47900;
+    }
+    .edit-btn:hover {
+      background: #ffe19a;
+    }
+    .delete-btn {
+      background: #ffe5e5;
+      color: #cc0033;
+    }
+    .delete-btn:hover {
+      background: #ffb8b8;
+      color: #fff;
+    }
+    .print-btn {
+      background: #daf6ff;
+      color: #146fa8;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 1.02rem;
+      margin: 2px 0 2px 4px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: bold;
+      border: none;
+      transition: background .2s;
+      box-shadow: 0 1px 4px #bae7ff44;
+    }
+    .print-btn:hover { background: #a9e3ff; color: #0e4a75; }
+    .service-table-caption {
+      text-align: right;
+      font-size: 1.14rem;
+      color: #f3706c;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    /* نافذة تعديل بيانات الخدمة */
+    #editServiceModal {
+      display:none; position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,0.34);z-index:120;align-items:center;justify-content:center;
+    }
+    #editServiceModal .modal-box {
+      background:#fff;border-radius:16px;padding:24px 16px;max-width:600px;width:99vw;margin:auto;box-shadow:0 4px 24px #ffb8b8aa;text-align:right;position:relative;
+      direction: rtl;
+      overflow-x:auto;
+    }
+    .edit-modal-title {color:#f3706c;font-size:1.14rem;font-weight:bold;margin-bottom:8px;}
+    .edit-modal-section {margin-bottom:10px;}
+    .edit-modal-row {margin-bottom:7px;}
+    .edit-modal-label {color:#4a7f2c;font-weight:bold;}
+    .edit-modal-input {padding:7px;margin-bottom:7px;border-radius:7px;border:1px solid #fcb69f;width:94%;font-size:1rem;text-align:right;background:#fffdfa;}
+    .edit-modal-actions {margin-top:10px;text-align:left;}
+    .edit-modal-btn {
+      border:none;background:linear-gradient(90deg,#ffaf7b 0%,#ffc3a0 100%);color:#fff;border-radius:9px;padding:8px 18px;font-size:1.06rem;cursor:pointer;font-weight:bold;margin-left:7px;
+    }
+    .edit-modal-btn:hover { background:linear-gradient(90deg,#f3706c 0%,#ffb8b8 100%);}
+    .edit-cancel-btn {background:#ffd6bc;color:#b47900;}
+    .edit-cancel-btn:hover {background:#ffe1d1;color:#ea4944;}
+    .edit-modal-children-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 20px;
+      margin-bottom: 12px;
+    }
+    .edit-modal-child-row {
+      background: #fffdfa;
+      border-radius: 8px;
+      border: 1px solid #ffd6bc;
+      padding: 10px 12px 8px 12px;
+      margin-bottom: 8px;
+      min-width: 240px;
+      max-width: 315px;
+      flex: 1 1 300px;
+      box-sizing: border-box;
+      box-shadow: 0 1px 6px #ffd6bc55;
+    }
+    .edit-modal-child-label {color:#f3706c;font-weight:bold;margin-bottom:3px;display:block;}
+    .edit-modal-child-input, .edit-modal-child-select { width:98%;border-radius:6px;padding:6px;margin-bottom:4px;border:1px solid #ffd6bc;}
+    .modal-close-btn {
+      position:absolute;top:8px;left:8px;font-size:1.1rem;background:#fff4f4;color:#e44d26;border:none;border-radius:8px;padding:4px 15px;cursor:pointer;font-weight:bold;
+    }
+    @media (max-width:900px) {
+      #editServiceModal .modal-box {max-width:99vw;}
+      .edit-modal-children-flex {gap:8px 7px;}
+      .edit-modal-child-row {min-width: 120px; max-width: 97vw; padding:7px 5px;}
+    }
+    @media (max-width:650px) {
+      .edit-modal-child-row {min-width: 90px;}
+      #editServiceModal .modal-box {padding: 8px 2px;}
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-brand">
+      <img src="logo.png" alt="شعار الحضانة" class="navbar-logo"/>
+      <span class="navbar-title">جيل الفرقان</span>
+    </div>
+    <ul class="navbar-links">
+      <li><a href="index.html" class="navbar-link">تسجيل حضانة</a></li>
+      <li><a href="service-register.html" class="navbar-link">خدمات الاستضافة والتحفيظ</a></li>
+      <li><a href="search.html" class="navbar-link">استعلام</a></li>
+      <li><a href="admin.html" class="navbar-link active">لوحة التحكم</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="admin-container" id="adminContainer">
+  <div class="admin-title">لوحة تحكم مسئول الحضانة</div>
+  <div class="logout-btn-bar" id="logoutBar" style="display:none;">
+    <button class="logout-btn" onclick="adminLogout()">تسجيل الخروج من لوحة التحكم</button>
+  </div>
+  <div id="loginBox" class="login-box">
+    <div style="font-weight:bold;margin-bottom:6px;">تسجيل الدخول للمسئول</div>
+    <input type="text" id="adminUser" placeholder="اسم المستخدم" autocomplete="off" />
+    <input type="password" id="adminPass" placeholder="كلمة المرور" autocomplete="off" />
+    <button onclick="adminLogin()">دخول</button>
+    <div id="loginError" style="color:red;font-size:.97rem;margin-top:4px;"></div>
+  </div>
+  <div id="adminContent" style="display:none;">
+    <div class="stats-grid" id="statsBox">
+      <div class="stat-card">
+        <div class="stat-icon">👶</div>
+        <div class="stat-title">عدد الأطفال المسجلين</div>
+        <div class="stat-value" id="kidsCount">--</div>
+        <div class="stat-caption">إجمالي الأطفال عبر جميع فواتير الحضانة</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">👨‍👩‍👧‍👦</div>
+        <div class="stat-title">عدد أولياء الأمور</div>
+        <div class="stat-value" id="parentCount">--</div>
+        <div class="stat-caption">عدد أولياء الأمور الفريدين</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🧾</div>
+        <div class="stat-title">عدد فواتير الحضانة</div>
+        <div class="stat-value" id="invoiceCount">--</div>
+        <div class="stat-caption">عدد فواتير التسجيل الكلي</div>
+      </div>
+      <div class="stat-card" title="مجموع كل الرسوم المدفوعة">
+        <div class="stat-icon">💰</div>
+        <div class="stat-title">إجمالي الرسوم</div>
+        <div class="stat-value" id="totalAmount">--</div>
+        <div class="stat-caption">جنيه مصري</div>
+      </div>
+      <!-- إحصائيات الاستضافة والتحفيظ -->
+      <div class="stat-card" title="عدد أطفال الاستضافة">
+        <div class="stat-icon">🏠</div>
+        <div class="stat-title">عدد أطفال الاستضافة</div>
+        <div class="stat-value" id="hostKidsCount">--</div>
+        <div class="stat-caption">من فواتير خدمات الاستضافة فقط</div>
+      </div>
+      <div class="stat-card" title="عدد أطفال تحفيظ القرآن">
+        <div class="stat-icon">📖</div>
+        <div class="stat-title">عدد أطفال تحفيظ القرآن</div>
+        <div class="stat-value" id="quranKidsCount">--</div>
+        <div class="stat-caption">من فواتير خدمات التحفيظ فقط</div>
+      </div>
+    </div>
+
+    <!-- إحصائيات الرسوم -->
+    <div style="display:flex;gap:14px;margin-bottom:15px;">
+      <div class="stat-card"><div class="stat-title">إجمالي رسوم الاستضافة</div><div class="stat-value" id="hostTotal">--</div></div>
+      <div class="stat-card"><div class="stat-title">إجمالي رسوم التحفيظ</div><div class="stat-value" id="quranTotal">--</div></div>
+      <div class="stat-card1"><div class="stat-title">الإجمالي الكلي لكل الرسوم</div><div class="stat-value" id="allTotal">--</div></div>
+    </div>
+
+    <!-- أزرار إظهار/إخفاء الجداول -->
+    <div style="display:flex;gap:10px;margin-bottom:14px;">
+      <button class="stat-card" style="cursor:pointer;padding:10px 24px;font-size:1.1rem;" onclick="toggleSection('host')">عرض/إخفاء جدول الاستضافات</button>
+      <button class="stat-card" style="cursor:pointer;padding:10px 24px;font-size:1.1rem;" onclick="toggleSection('quran')">عرض/إخفاء جدول تحفيظ القرآن</button>
+    </div>
+
+    <!-- جدول الاستضافات (مخفي افتراضيا) -->
+    <div id="hostTableSection" style="display:none;">
+      <h3>جدول الاستضافات</h3>
+      <table class="service-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>اسم ولي الأمر</th>
+            <th>رقم الهاتف</th>
+            <th>عدد الأطفال</th>
+            <th>أسماء الأطفال</th>
+            <th>الإجمالي</th>
+            <th>تاريخ التسجيل</th>
+            <th>الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="hostTableBody">
+          <tr>
+            <td colspan="8" style="color:#fa8e48;">جاري التحميل...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- جدول التحفيظ (مخفي افتراضيا) -->
+    <div id="quranTableSection" style="display:none;">
+      <h3>جدول تحفيظ القرآن</h3>
+      <table class="service-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>اسم ولي الأمر</th>
+            <th>رقم الهاتف</th>
+            <th>عدد الأطفال</th>
+            <th>أسماء الأطفال</th>
+            <th>تفاصيل التحفيظ</th>
+            <th>الإجمالي</th>
+            <th>تاريخ التسجيل</th>
+            <th>الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="quranTableBody">
+          <tr>
+            <td colspan="9" style="color:#fa8e48;">جاري التحميل...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- نافذة بحث وسداد الأقساط -->
+    <div class="installment-search-box" id="installmentSearchBox">
+      <div class="installment-search-title">بحث تفاصيل الأقساط وتسديدها</div>
+      <form class="installment-search-form" id="installmentSearchForm" autocomplete="off">
+        <input type="text" id="installmentSearchInput" placeholder="اكتب اسم ولي الأمر أو رقم الفاتورة" />
+        <button type="submit">بحث</button>
+      </form>
+      <div id="installmentSearchResults"></div>
+    </div>
+
+     
+
+    <div id="byDaysSection">
+      <h2 style="color:#f3706c;font-size:1.31rem;margin-bottom:10px;margin-top:23px;text-align:right;">عرض الفواتير حسب يوم التسجيل</h2>
+      <div class="days-buttons-bar" id="daysButtonsBar"></div>
+      <div id="selectedDayContainer"></div>
+      <div style="height:100px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة تعديل بيانات الخدمة -->
+<div id="editServiceModal">
+  <div class="modal-box" id="editServiceModalBox"></div>
+</div>
+
+<!-- نافذة تفاصيل وسداد التقسيط -->
+<div id="installmentModal" class="installment-modal">
+  <div class="installment-modal-box" id="installmentModalBox"></div>
+</div>
+
+<!-- نافذة عرض الفاتورة -->
+<div id="invoiceModal">
+  <div class="modal-box" id="invoiceModalBox">
+    <button class="modal-close-btn" onclick="closeInvoiceModal()">إغلاق</button>
+  </div>
+</div>
+
+<!-- نافذة تعديل الفاتورة -->
+<div id="editInvoiceModal">
+  <div class="modal-box" id="editInvoiceModalBox"></div>
+</div>
+
+<!-- تأكيد كلمة المرور للحذف أو الحفظ -->
+<div id="pwModal">
+  <div class="pw-modal-box">
+    <div style="font-weight:bold;color:#f3706c;margin-bottom:10px;">تأكيد كلمة المرور</div>
+    <input type="password" id="pwConfirmInput" placeholder="أدخل كلمة المرور" style="padding:9px;border-radius:7px;border:1px solid #fcb69f;width:90%;font-size:1rem;text-align:center;background:#fffdfa;">
+    <div id="pwConfirmError" style="color:red;font-size:.97rem;margin:7px 0 6px 0;"></div>
+    <button onclick="proceedPwAction()" class="save-btn">تأكيد</button>
+    <button onclick="closePwModal()" class="cancel-btn">إلغاء</button>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <span>جميع الحقوق محفوظة &copy; زياد حجاجي <span id="footer-year"></span></span>
+    <br/>
+    <span class="footer-dev">برمجة وتطوير زياد حجاجي</span>
+  </div>
+</footer>
+  <script>
+   document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+const ADMIN_USER = "admin";
+const ADMIN_PASS = "02468";
+let allInvoices = [];
+let allServiceInvoices = [];
+let hostServiceInvoices = [];
+let quranServiceInvoices = [];
+let currentEdit = null;
+let currentEditService = null;
+let pwAction = null;
+let daysInvoicesMap = {};
+let sortedDays = [];
+let selectedDay = null;
+let isLoggedIn = false;
+let currentInstallmentInvoice = null;
+
+// زر عرض الاستضافات والتحفيظ
+function showSection(section) {
+  document.getElementById('hostTableSection').style.display = (section === 'host') ? 'block' : 'none';
+  document.getElementById('quranTableSection').style.display = (section === 'quran') ? 'block' : 'none';
+}
+function toggleSection(section) {
+  let sec = (section === 'host') ? 'hostTableSection' : 'quranTableSection';
+  let el = document.getElementById(sec);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+function setLogoutOnUnload() {
+  window.addEventListener("beforeunload", function () {
+    localStorage.removeItem("admin_logged_in");
+  });
+  document.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      localStorage.removeItem("admin_logged_in");
+    });
+  });
+  if (document.getElementById('adminPass')) document.getElementById('adminPass').value = "";
+  if (document.getElementById('adminUser')) document.getElementById('adminUser').value = "";
+}
+setLogoutOnUnload();
+
+function checkLoginStatus() {
+  if (localStorage.getItem("admin_logged_in") === "true") {
+    document.getElementById('loginBox').style.display = 'none';
+    document.getElementById('adminContent').style.display = 'block';
+    document.getElementById('logoutBar').style.display = 'block';
+    isLoggedIn = true;
+    loadData();
+  } else {
+    isLoggedIn = false;
+    document.getElementById('loginBox').style.display = 'block';
+    document.getElementById('adminContent').style.display = 'none';
+    document.getElementById('logoutBar').style.display = 'none';
+  }
+}
+checkLoginStatus();
+
+function adminLogin() {
+  const u = document.getElementById('adminUser').value.trim();
+  const p = document.getElementById('adminPass').value;
+  document.getElementById('loginError').textContent = "";
+  if (u === ADMIN_USER && p === ADMIN_PASS) {
+    document.getElementById('adminPass').value = "";
+    document.getElementById('adminUser').value = "";
+    localStorage.setItem("admin_logged_in", "true");
+    isLoggedIn = true;
+    document.getElementById('loginBox').style.display = 'none';
+    document.getElementById('adminContent').style.display = 'block';
+    document.getElementById('logoutBar').style.display = 'block';
+    loadData();
+  } else {
+    document.getElementById('loginError').textContent = "بيانات الدخول غير صحيحة!";
+  }
+}
+function adminLogout() {
+  localStorage.removeItem("admin_logged_in");
+  isLoggedIn = false;
+  document.getElementById('adminContent').style.display = 'none';
+  document.getElementById('loginBox').style.display = 'block';
+  document.getElementById('logoutBar').style.display = 'none';
+  window.location.href = "index.html";
+}
+
+// تحميل بيانات الفواتير العادية وفواتير الخدمات
+async function loadData() {
+  // فواتير الحضانة
+  const ref = firebase.database().ref('invoices');
+  const snapshot = await ref.once('value');
+  allInvoices = [];
+  let kids = 0, parentsSet = new Set(), invoices = 0, totalAmount = 0;
+  snapshot.forEach(child => {
+    const val = child.val();
+    val._key = child.key;
+    allInvoices.push(val);
+    invoices++;
+    if (val.parentName) parentsSet.add(val.parentName);
+    if (val.children && Array.isArray(val.children)) {
+      kids += val.children.length;
+      val.children.forEach(c => { if (c.total) totalAmount += Number(c.total) || 0; });
+    }
+  });
+
+  // فواتير الخدمات (استضافة وتحفيظ)
+  let hostKids = 0, quranKids = 0;
+  let hostTotal = 0, quranTotal = 0;
+  const refService = firebase.database().ref('service_invoices');
+  const serviceSnap = await refService.once('value');
+  allServiceInvoices = [];
+  hostServiceInvoices = [];
+  quranServiceInvoices = [];
+  serviceSnap.forEach(child => {
+    const val = child.val();
+    val._key = child.key;
+    allServiceInvoices.push(val);
+    if (val.type === "host" && val.children && Array.isArray(val.children)) {
+      hostKids += val.children.length;
+      hostTotal += Number(val.total) || 0;
+      hostServiceInvoices.push(val);
+    }
+    if (val.type === "quran" && val.children && Array.isArray(val.children)) {
+      quranKids += val.children.length;
+      quranTotal += Number(val.total) || 0;
+      quranServiceInvoices.push(val);
+    }
+  });
+
+  // إحصائيات
+  document.getElementById('kidsCount').textContent = kids;
+  document.getElementById('parentCount').textContent = parentsSet.size;
+  document.getElementById('invoiceCount').textContent = invoices;
+  document.getElementById('totalAmount').textContent = totalAmount + " جنيه";
+  document.getElementById('hostKidsCount').textContent = hostKids;
+  document.getElementById('quranKidsCount').textContent = quranKids;
+  document.getElementById('hostTotal').textContent = hostTotal + " جنيه";
+  document.getElementById('quranTotal').textContent = quranTotal + " جنيه";
+  document.getElementById('allTotal').textContent = (totalAmount + hostTotal + quranTotal) + " جنيه";
+
+  renderDaysButtons();
+  renderHostTable();
+  renderQuranTable();
+}
+
+// جدول الاستضافات
+function renderHostTable() {
+  const tbody = document.getElementById('hostTableBody');
+  if (!hostServiceInvoices.length) {
+    tbody.innerHTML = `<tr><td colspan="8" style="color:#fa8e48;">لا يوجد بيانات استضافة حتى الآن</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = hostServiceInvoices.map((inv, idx) => `
+    <tr>
+      <td>${idx + 1}</td>
+      <td>${inv.parentName || ""}</td>
+      <td>${inv.parentPhone || ""}</td>
+      <td>${(inv.children || []).length}</td>
+      <td>${(inv.children || []).map(c => c.name).join('، ')}</td>
+      <td>${inv.total || 0} جنيه</td>
+      <td>${inv.date || ""}</td>
+      <td>
+        <button class="action-btn edit-btn" onclick="editServiceInvoice('${inv._key}','host')">تعديل</button>
+        <button class="action-btn delete-btn" onclick="deleteServiceInvoice('${inv._key}','host')">حذف</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+// جدول تحفيظ القرآن
+function renderQuranTable() {
+  const tbody = document.getElementById('quranTableBody');
+  if (!quranServiceInvoices.length) {
+    tbody.innerHTML = `<tr><td colspan="9" style="color:#fa8e48;">لا يوجد بيانات تحفيظ حتى الآن</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = quranServiceInvoices.map((inv, idx) => `
+    <tr>
+      <td>${idx + 1}</td>
+      <td>${inv.parentName || ""}</td>
+      <td>${inv.parentPhone || ""}</td>
+      <td>${(inv.children || []).length}</td>
+      <td>${(inv.children || []).map(c => c.name).join('، ')}</td>
+      <td>${(inv.children || []).map(c => `${c.name}: ${c.quranTime || ""}`).join('<br/>')}</td>
+      <td>${inv.total || 0} جنيه</td>
+      <td>${inv.date || ""}</td>
+      <td>
+        <button class="action-btn edit-btn" onclick="editServiceInvoice('${inv._key}','quran')">تعديل</button>
+        <button class="action-btn delete-btn" onclick="deleteServiceInvoice('${inv._key}','quran')">حذف</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+// تعديل بيانات فاتورة خدمة
+function editServiceInvoice(key, type) {
+  let sourceArr = (type === "host" ? hostServiceInvoices : quranServiceInvoices);
+  currentEditService = sourceArr.find(i => i._key === key);
+  if (!currentEditService) return;
+  showEditServiceModal(currentEditService, type);
+}
+
+function showEditServiceModal(inv, type) {
+  let childrenHtml = (inv.children || []).map((child, idx) => `
+    <div class="edit-modal-child-row">
+      <label class="edit-modal-child-label">اسم الطفل:</label>
+      <input type="text" class="edit-modal-child-input" id="editChildName_${idx}" value="${child.name || ""}" required />
+      ${
+        inv.type === "quran"
+          ? `<label class="edit-modal-child-label">موعد التحفيظ:</label>
+            <select class="edit-modal-child-select" id="editChildQuranTime_${idx}">
+              <option value="1to4" ${child.quranTime === "1 ظهراً - 4 عصراً" || child.quranTime === "1to4" ? 'selected' : ''}>1 ظهراً - 4 عصراً</option>
+              <option value="5to8" ${child.quranTime === "5 مساءً - 8 مساءً" || child.quranTime === "5to8" ? 'selected' : ''}>5 مساءً - 8 مساءً</option>
+            </select>`
+          : ""
+      }
+    </div>
+  `).join("");
+  let html = `
+    <button class="modal-close-btn" onclick="closeEditServiceModal()">إغلاق</button>
+    <div class="edit-modal-title">تعديل بيانات الفاتورة رقم ${inv.invoiceNumber || ""} (${inv.type === "host" ? "استضافة" : "تحفيظ"})</div>
+    <div class="edit-modal-section">
+      <div class="edit-modal-row">
+        <label class="edit-modal-label">اسم ولي الأمر:</label>
+        <input type="text" id="editServiceParentName" class="edit-modal-input" value="${inv.parentName || ""}" required />
+      </div>
+      <div class="edit-modal-row">
+        <label class="edit-modal-label">رقم الهاتف:</label>
+        <input type="text" id="editServiceParentPhone" class="edit-modal-input" value="${inv.parentPhone || ""}" />
+      </div>
+      <div class="edit-modal-row">
+        <label class="edit-modal-label">تاريخ التسجيل:</label>
+        <input type="text" id="editServiceDate" class="edit-modal-input" value="${inv.date || ""}" required />
+      </div>
+    </div>
+    <div class="edit-modal-section">
+      <div style="font-weight:bold;color:#f3706c;margin-bottom:6px;">بيانات الأطفال:</div>
+      <div class="edit-modal-children-flex">${childrenHtml}</div>
+    </div>
+    <div class="edit-modal-actions">
+      <button class="edit-modal-btn" onclick="saveEditServiceInvoice('${inv._key}')">حفظ التعديلات</button>
+      <button class="edit-modal-btn edit-cancel-btn" onclick="closeEditServiceModal()">إلغاء</button>
+    </div>
+    <div id="editServiceError" style="color:red;font-size:.97rem;margin-top:6px;"></div>
+  `;
+  document.getElementById('editServiceModalBox').innerHTML = html;
+  document.getElementById('editServiceModal').style.display = 'flex';
+}
+
+function closeEditServiceModal() {
+  document.getElementById('editServiceModal').style.display = 'none';
+  currentEditService = null;
+}
+
+async function saveEditServiceInvoice(key) {
+  if (!currentEditService) return;
+  const parentName = document.getElementById('editServiceParentName').value.trim();
+  const parentPhone = document.getElementById('editServiceParentPhone').value.trim();
+  const date = document.getElementById('editServiceDate').value.trim();
+  let children = [];
+  if (currentEditService && Array.isArray(currentEditService.children)) {
+    for (let idx = 0; idx < currentEditService.children.length; idx++) {
+      let name = document.getElementById('editChildName_' + idx).value.trim();
+      let quranTime = "";
+      if (currentEditService.type === "quran") {
+        let v = document.getElementById('editChildQuranTime_' + idx).value;
+        quranTime = v === "1to4" ? "1 ظهراً - 4 عصراً" : (v === "5to8" ? "5 مساءً - 8 مساءً" : "");
+      }
+      children.push({
+        name: name,
+        quranTime: quranTime,
+        serviceType: currentEditService.type,
+        serviceDesc: currentEditService.serviceDesc,
+        fee: currentEditService.fee || (currentEditService.type === "host" ? 300 : 150),
+        total: currentEditService.fee || (currentEditService.type === "host" ? 300 : 150)
+      });
+    }
+  }
+  let total = (children.length) * (currentEditService.fee || (currentEditService.type === "host" ? 300 : 150));
+  if (!parentName || !date || !children[0]?.name) {
+    document.getElementById('editServiceError').textContent = "يجب إدخال اسم ولي الأمر وتاريخ التسجيل واسم الطفل";
+    return;
+  }
+  await firebase.database().ref('service_invoices/' + key).set({
+    ...currentEditService,
+    parentName, parentPhone, date, children, total
+  });
+  closeEditServiceModal();
+  await loadData();
+}
+
+async function deleteServiceInvoice(key) {
+  if (!confirm("هل أنت متأكد أنك تريد حذف الفاتورة؟")) return;
+  await firebase.database().ref('service_invoices/' + key).remove();
+  await loadData();
+}
+
+// باقي دوال الحضانة (عرض الفواتير حسب الأيام، عرض وتعديل الفاتورة، التقسيط ...)
+function renderDaysButtons() {
+  daysInvoicesMap = {};
+  allInvoices.forEach(inv => {
+    let d = (inv.date || "غير محدد").split(" ")[0];
+    if (!daysInvoicesMap[d]) daysInvoicesMap[d] = [];
+    daysInvoicesMap[d].push(inv);
+  });
+  sortedDays = Object.keys(daysInvoicesMap)
+    .filter(d => d !== "غير محدد")
+    .sort((a, b) => {
+      if (a > b) return 1;
+      if (a < b) return -1;
+      return 0;
+    });
+  if (daysInvoicesMap["غير محدد"]) sortedDays.push("غير محدد");
+  const daysButtonsBar = document.getElementById('daysButtonsBar');
+  daysButtonsBar.innerHTML = "";
+  sortedDays.forEach(day => {
+    const btn = document.createElement('button');
+    btn.className = "day-btn" + (selectedDay === day ? " selected" : "");
+    btn.innerHTML = `<span class="day-count">${daysInvoicesMap[day].length}</span>يوم ${formatDay(day)}`;
+    btn.onclick = () => { selectDay(day); };
+    daysButtonsBar.appendChild(btn);
+  });
+  if (selectedDay && !daysInvoicesMap[selectedDay]) selectedDay = null;
+  showSelectedDay();
+}
+function selectDay(day) {
+  selectedDay = day;
+  renderDaysButtons();
+  showSelectedDay();
+}
+function showSelectedDay() {
+  const cont = document.getElementById('selectedDayContainer');
+  if (!selectedDay || !(selectedDay in daysInvoicesMap)) {
+    cont.innerHTML = '';
+    return;
+  }
+  const invoices = daysInvoicesMap[selectedDay];
+  cont.innerHTML = `
+    <div class="day-selected-container" id="daySelectedContainerBox">
+    <div class="day-selected-title">فواتير يوم ${formatDay(selectedDay)} (${invoices.length})</div>
+    <ul class="day-selected-invs-list">
+      ${invoices.map(inv => `
+        <li class="day-invoice-item">
+          <div class="day-invoice-title">
+            فاتورة رقم: ${inv.invoiceNumber || ""}
+            <button class="action-btn show-btn" onclick="showInvoiceModal('${inv._key}')">عرض</button>
+          </div>
+          <div class="day-invoice-info">
+            ولي الأمر: ${inv.parentName || ""} &nbsp;|&nbsp; هاتف: ${inv.parentPhone || ""}
+          </div>
+          <div class="day-invoice-info">
+            عدد الأطفال: ${(inv.children || []).length} &nbsp;|&nbsp; الإجمالي: <b>${inv.total || "0"} جنيه</b>
+          </div>
+          <div class="day-invoice-info" style="color:#888;font-size:.93rem;">
+            الأطفال: ${(inv.children || []).map(c => c.name).join("، ")}
+          </div>
+          <div class="day-invoice-actions">
+            <button class="action-btn edit-btn" onclick="editInvoice('${inv._key}')">تعديل الفاتورة</button>
+            <button class="action-btn delete-btn" onclick="confirmDeleteInvoice('${inv._key}')">حذف الفاتورة</button>
+          </div>
+        </li>
+      `).join('')}
+    </ul>
+    </div>
+  `;
+}
+function formatDay(s) {
+  if (s === "غير محدد") return s;
+  const a = s.split("-");
+  if (a.length === 3) return `${a[2]}/${a[1]}/${a[0]}`;
+  return s;
+}
+function showInvoiceModal(invoiceKey) {
+  const inv = allInvoices.find(i => i._key === invoiceKey);
+  if (!inv) return;
+  let html = `
+    <div class="invoice-modal-title">فاتورة إلكترونية • رقم ${inv.invoiceNumber || ""}</div>
+    <div class="invoice-modal-section">
+      <div class="invoice-modal-row"><span class="invoice-modal-label">اسم ولي الأمر:</span> <span class="invoice-modal-value">${inv.parentName || ""}</span></div>
+      <div class="invoice-modal-row"><span class="invoice-modal-label">رقم الهاتف:</span> <span class="invoice-modal-value">${inv.parentPhone || ""}</span></div>
+      <div class="invoice-modal-row"><span class="invoice-modal-label">تاريخ التسجيل:</span> <span class="invoice-modal-value">${inv.date || ""}</span></div>
+    </div>
+    <div class="invoice-modal-section">
+      <span class="invoice-modal-label">بيانات الأطفال:</span>
+      <ul class="invoice-modal-children-list">
+      ${
+        (inv.children || []).map((child, idx) => `
+          <li class="invoice-modal-child">
+            <b>اسم الطفل:</b> ${child.name || ""} &nbsp;|&nbsp;
+            <b>المرحلة:</b> ${child.stage || ""} &nbsp;|&nbsp;
+            <b>الصف:</b> ${getSemesterName(child.semester)}<br>
+            <b>رسوم التسجيل:</b> ${child.regFee || 0} ج &nbsp;|&nbsp;
+            <b>رسوم الفصل:</b> ${child.semFee || 0} ج &nbsp;|&nbsp;
+            <b>رسوم الكتب:</b> ${child.booksFee || 0} ج &nbsp;|&nbsp;
+            <b>نشاط السباحة:</b> ${child.activityFee ? child.activityFee + ' ج' : '0 ج'} <br>
+            <b>الإجمالي:</b> ${child.total || 0} ج
+          </li>
+        `).join('')
+      }
+      </ul>
+      <div class="invoice-modal-row" style="font-size:1.05rem;font-weight:bold;margin-top:7px;">
+        <span class="invoice-modal-label">إجمالي الفاتورة:</span> <span class="invoice-modal-value" style="color:#e44d26;">${inv.total || 0} جنيه</span>
+      </div>
+    </div>
+  `;
+  document.getElementById('invoiceModalBox').innerHTML = `<button class="modal-close-btn" onclick="closeInvoiceModal()">إغلاق</button>${html}`;
+  document.getElementById('invoiceModal').style.display = 'flex';
+}
+function closeInvoiceModal() {
+  document.getElementById('invoiceModal').style.display = 'none';
+}
+function getSemesterName(key) {
+  if (key === "first") return "الفصل الدراسي الأول";
+  if (key === "second") return "الفصل الدراسي الثاني";
+  return "—";
+}
+const stagesOptions = [
+  "تمهيدي", "KG1", "KG2", "KG3", "حضانة", "أخرى"
+];
+const semesterOptions = [
+  { value: "first", label: "الفصل الدراسي الأول" },
+  { value: "second", label: "الفصل الدراسي الثاني" },
+  { value: "", label: "—" }
+];
+function editInvoice(invoiceKey) {
+  currentEdit = allInvoices.find(i => i._key === invoiceKey);
+  if (!currentEdit) return;
+  showEditInvoiceModal(currentEdit);
+}
+function showEditInvoiceModal(inv) {
+  let html = `
+    <div class="edit-modal-title">تعديل بيانات الفاتورة رقم ${inv.invoiceNumber || ""}</div>
+    <div class="edit-modal-section">
+      <div class="edit-modal-row">
+        <label class="edit-modal-label">اسم ولي الأمر:</label>
+        <input type="text" id="editParentName" class="edit-modal-input" value="${inv.parentName || ""}" required />
+      </div>
+      <div class="edit-modal-row">
+        <label class="edit-modal-label">رقم الهاتف (اختياري):</label>
+        <input type="text" id="editParentPhone" class="edit-modal-input" value="${inv.parentPhone || ""}" placeholder="مثال: 01012345678" />
+      </div>
+      <div class="edit-modal-row">
+        <label class="edit-modal-label">تاريخ التسجيل:</label>
+        <input type="text" id="editDate" class="edit-modal-input" value="${inv.date || ""}" required />
+      </div>
+    </div>
+    <div class="edit-modal-section">
+      <div style="font-weight:bold;color:#f3706c;margin-bottom:6px;">بيانات الأطفال:</div>
+      <div class="edit-modal-children-flex" id="editChildrenFields">
+        ${
+    (inv.children || []).map((child, idx) => `
+          <div class="edit-modal-child-row">
+            <label class="edit-modal-child-label">اسم الطفل:</label>
+            <input type="text" class="edit-modal-child-input" id="childName_${idx}" value="${child.name || ""}" required />
+            <label class="edit-modal-child-label">المرحلة:</label>
+            <select class="edit-modal-child-input" id="childStage_${idx}">
+              ${stagesOptions.map(stg => `<option value="${stg}" ${child.stage === stg ? 'selected' : ''}>${stg}</option>`).join('')}
+            </select>
+            <label class="edit-modal-child-label">الصف:</label>
+            <select class="edit-modal-child-input" id="childSemester_${idx}">
+              ${semesterOptions.map(opt => `<option value="${opt.value}" ${child.semester === opt.value ? 'selected' : ''}>${opt.label}</option>`).join('')}
+            </select>
+            <label class="edit-modal-child-label">رسوم التسجيل:</label>
+            <input type="number" class="edit-modal-child-input" id="childRegFee_${idx}" value="${child.regFee || 0}" min="0" required />
+            <label class="edit-modal-child-label">رسوم الفصل:</label>
+            <input type="number" class="edit-modal-child-input" id="childSemFee_${idx}" value="${child.semFee || 0}" min="0" required />
+            <label class="edit-modal-child-label">رسوم الكتب (اختياري):</label>
+            <input type="number" class="edit-modal-child-input" id="childBooksFee_${idx}" value="${child.booksFee || 0}" min="0" />
+            <label class="edit-modal-child-label">نشاط السباحة (اختياري):</label>
+            <input type="number" class="edit-modal-child-input" id="childActivityFee_${idx}" value="${child.activityFee || 0}" min="0" />
+            <label class="edit-modal-child-label">الإجمالي:</label>
+            <input type="number" class="edit-modal-child-input" id="childTotal_${idx}" value="${child.total || 0}" min="0" required />
+          </div>
+        `).join("")
+  }
+      </div>
+    </div>
+    <div class="edit-modal-actions">
+      <button class="edit-modal-btn" onclick="saveEditInvoice('${inv._key}')">حفظ التعديلات</button>
+      <button class="edit-modal-btn edit-cancel-btn" onclick="closeEditInvoiceModal()">إلغاء</button>
+    </div>
+    <div id="editInvoiceError" style="color:red;font-size:.97rem;margin-top:6px;"></div>
+  `;
+  document.getElementById('editInvoiceModalBox').innerHTML = html;
+  document.getElementById('editInvoiceModal').style.display = 'flex';
+}
+function closeEditInvoiceModal() {
+  document.getElementById('editInvoiceModal').style.display = 'none';
+  currentEdit = null;
+}
+async function saveEditInvoice(invoiceKey) {
+  const parentName = document.getElementById('editParentName').value.trim();
+  const parentPhone = document.getElementById('editParentPhone').value.trim();
+  const date = document.getElementById('editDate').value.trim();
+  let children = [];
+  if (currentEdit && Array.isArray(currentEdit.children)) {
+    for (let idx = 0; idx < currentEdit.children.length; idx++) {
+      children.push({
+        name: document.getElementById('childName_' + idx).value.trim(),
+        stage: document.getElementById('childStage_' + idx).value,
+        semester: document.getElementById('childSemester_' + idx).value,
+        regFee: Number(document.getElementById('childRegFee_' + idx).value) || 0,
+        semFee: Number(document.getElementById('childSemFee_' + idx).value) || 0,
+        booksFee: Number(document.getElementById('childBooksFee_' + idx).value) || 0,
+        activityFee: Number(document.getElementById('childActivityFee_' + idx).value) || 0,
+        total: Number(document.getElementById('childTotal_' + idx).value) || 0,
+      });
+    }
+  }
+  let total = children.reduce((sum, c) => sum + Number(c.total || 0), 0);
+
+  if (!parentName || !date) {
+    document.getElementById('editInvoiceError').textContent = "يجب إدخال اسم ولي الأمر وتاريخ التسجيل";
+    return;
+  }
+
+  let mainChildName = children.length > 0 ? children[0].name.trim() : "";
+  if (!mainChildName) {
+    document.getElementById('editInvoiceError').textContent = "يجب كتابة اسم الطفل الرئيسي";
+    return;
+  }
+  let key = mainChildName.replace(/[.#$\[\]]/g, '').replace(/\s+/g, '_');
+  if (invoiceKey !== key && allInvoices.some(inv => inv._key === key && invoiceKey !== key)) {
+    key += "_" + Math.floor(Math.random() * 1000);
+  }
+  if (invoiceKey !== key) {
+    await firebase.database().ref('invoices/' + invoiceKey).remove();
+  }
+  await firebase.database().ref('invoices/' + key).set({
+    parentName,
+    parentPhone,
+    date,
+    children,
+    total,
+    invoiceNumber: currentEdit.invoiceNumber || "",
+  });
+  closeEditInvoiceModal();
+  await loadData();
+}
+function confirmDeleteInvoice(invoiceKey) {
+  pwAction = { type: 'deleteInvoice', invoiceKey };
+  openPwModal();
+}
+function openPwModal() {
+  document.getElementById('pwModal').style.display = 'flex';
+  document.getElementById('pwConfirmInput').value = "";
+  document.getElementById('pwConfirmError').textContent = "";
+  setTimeout(() => document.getElementById('pwConfirmInput').focus(), 200);
+}
+function closePwModal() {
+  document.getElementById('pwModal').style.display = 'none';
+  pwAction = null;
+}
+async function proceedPwAction() {
+  const pw = document.getElementById('pwConfirmInput').value;
+  if (pw !== ADMIN_PASS) {
+    document.getElementById('pwConfirmError').textContent = "كلمة المرور غير صحيحة!";
+    return;
+  }
+  if (!pwAction) return;
+  if (pwAction.type === 'deleteInvoice') await doDeleteInvoice(pwAction.invoiceKey);
+  closePwModal();
+}
+async function doDeleteInvoice(invoiceKey) {
+  await firebase.database().ref('invoices/' + invoiceKey).remove();
+  currentEdit = null;
+  await loadData();
+}
+window.addEventListener('unload', function () {
+  localStorage.removeItem("admin_logged_in");
+});
+if (document.getElementById('installmentSearchForm')) {
+  document.getElementById('installmentSearchForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const term = document.getElementById('installmentSearchInput').value.trim().toLowerCase();
+    const resultsDiv = document.getElementById('installmentSearchResults');
+    resultsDiv.innerHTML = "<div style='margin:12px auto;text-align:center;color:#f7842b;'>...جاري البحث</div>";
+    if (term.length === 0) {
+      resultsDiv.innerHTML = "<div style='color:#b38b5f;'>يرجى كتابة اسم ولي الأمر أو رقم الفاتورة</div>";
+      return;
+    }
+    const results = allInvoices.filter(inv =>
+      (inv.parentName && inv.parentName.toLowerCase().includes(term)) ||
+      (inv.invoiceNumber && String(inv.invoiceNumber).toLowerCase().includes(term))
+    );
+    if (results.length === 0) {
+      resultsDiv.innerHTML = "<div style='text-align:center;color:#f3706c;font-weight:bold;'>لا يوجد نتائج مطابقة</div>";
+      return;
+    }
+    resultsDiv.innerHTML = results.map(inv => `
+      <div style="background:#fffdfa;border:1.5px solid #ffd6bc;border-radius:10px;padding:15px;margin-bottom:12px;">
+        <div><b>اسم ولي الأمر:</b> ${inv.parentName}</div>
+        <div><b>رقم الفاتورة:</b> ${inv.invoiceNumber || ""}</div>
+        <div><b>تاريخ التسجيل:</b> ${inv.date || ""}</div>
+        ${inv.installmentsEnable ? `
+          <button class="installment-details-btn" onclick="showInstallmentModal('${inv._key}')">
+            عرض تفاصيل الأقساط وتسديدها
+          </button>
+        ` : `<div style="color:#888;">لا يوجد أقساط مربوطة بهذه الفاتورة.</div>`}
+      </div>
+    `).join('');
+  });
+}
+
+function showInstallmentModal(invoiceKey) {
+  currentInstallmentInvoice = allInvoices.find(i => i._key === invoiceKey);
+  if (!currentInstallmentInvoice) return;
+  let inv = currentInstallmentInvoice;
+  let paidStatus = Array.isArray(inv.installmentsPaid) ? inv.installmentsPaid : [];
+  let manualInstallments = Array.isArray(inv.manualInstallments) ? inv.manualInstallments : [];
+  let months = inv.installmentMonths || manualInstallments.length || 1;
+
+  function getMonthName(num) {
+    const months = [
+      "يناير", "فبراير", "مارس", "إبريل", "مايو", "يونيو", "يوليو",
+      "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
+    ];
+    return months[(parseInt(num, 10) || 1) - 1] || num;
+  }
+
+  let html = `
+    <button class="installment-modal-close-btn" onclick="closeInstallmentModal()">إغلاق</button>
+    <div class="installment-modal-title">تفاصيل الأقساط لـ ولي الأمر: ${inv.parentName}</div>
+    <div class="installment-detail-row"><b>رقم الفاتورة:</b> ${inv.invoiceNumber || ""}</div>
+    <div class="installment-detail-row"><b>عدد الأشهر:</b> ${months}</div>
+    <div class="installment-detail-row"><b>إجمالي الفاتورة:</b> ${inv.total || 0} جنيه</div>
+    <div class="installment-detail-row"><b>المدفوع عند التسجيل:</b> ${inv.paidAmount || 0} جنيه</div>
+    <div class="installment-detail-row"><b>المتبقي:</b> ${inv.remainingAmount || 0} جنيه</div>
+    <div style="margin-top:11px;margin-bottom:6px;font-weight:bold;color:#fa8e48;">تفاصيل الأقساط الشهرية:</div>
+    <form id="installmentModalForm" onsubmit="saveInstallmentPaid();return false;">
+      ${
+    manualInstallments.map((v, i) => {
+      let dateStr = "";
+      if (v && v.day && v.month && v.year) {
+        dateStr = `بتاريخ ${v.day} / ${getMonthName(v.month)} / ${v.year}`;
+      }
+      return `
+            <div class="installment-checkbox-row${paidStatus[i] ? " paid" : ""}">
+              <input type="checkbox" id="installmentPaid_${i}" ${paidStatus[i] ? 'checked' : ''} ${paidStatus[i] ? 'disabled' : ''}/>
+              <label for="installmentPaid_${i}">قسط شهر ${i + 1}: ${
+        v && v.amount ? (v.amount + " جنيه") : "—"
+      } ${dateStr}${paidStatus[i] ? " <span style='color:#2a5d34;'>✓ مدفوع</span>" : ""}</label>
+            </div>
+          `;
+    }).join('')
+    }
+      <button type="submit" class="installment-modal-save-btn">حفظ حالة السداد</button>
+      <div id="installmentModalError" class="installment-modal-error"></div>
+      <div id="installmentModalSuccess" class="installment-modal-success"></div>
+    </form>
+  `;
+  document.getElementById('installmentModalBox').innerHTML = html;
+  document.getElementById('installmentModal').style.display = 'flex';
+}
+function closeInstallmentModal() {
+  document.getElementById('installmentModal').style.display = 'none';
+  currentInstallmentInvoice = null;
+}
+async function saveInstallmentPaid() {
+  if (!currentInstallmentInvoice) return;
+  let inv = currentInstallmentInvoice;
+  let manualInstallments = Array.isArray(inv.manualInstallments) ? inv.manualInstallments : [];
+  let paidArr = Array.isArray(inv.installmentsPaid) ? inv.installmentsPaid.slice() : new Array(manualInstallments.length).fill(false);
+  for (let i = 0; i < manualInstallments.length; i++) {
+    if (paidArr[i]) continue;
+    paidArr[i] = document.getElementById('installmentPaid_' + i).checked;
+  }
+  try {
+    await firebase.database().ref('invoices/' + inv._key + '/installmentsPaid').set(paidArr);
+    document.getElementById('installmentModalSuccess').textContent = "تم حفظ حالة السداد بنجاح.";
+    setTimeout(() => {
+      closeInstallmentModal();
+    }, 1200);
+    await loadData();
+  } catch (err) {
+    document.getElementById('installmentModalError').textContent = "حدث خطأ أثناء الحفظ! يرجى المحاولة مرة أخرى.";
+  }
+}
+
+
+// تعطيل الزر الأيمن
+document.addEventListener("contextmenu", function (e) {
+  e.preventDefault();
+});
+
+// تعطيل اختصارات F12 و Ctrl+Shift+I و Ctrl+Shift+J و Ctrl+U
+document.addEventListener("keydown", function (e) {
+  if (e.key === "F12" || 
+      (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "J")) || 
+      (e.ctrlKey && e.key === "U")) {
+      e.preventDefault();
+  }
+});
+  </script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script>
+</body>
+</html>

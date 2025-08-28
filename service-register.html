@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>تسجيل خدمة جديدة - جيل الفرقان</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="icon" type="image/png" href="logo.png">
+  <style>
+    .service-type-picker {
+      display: flex; gap: 30px; justify-content: center; margin: 20px 0 40px 0;
+    }
+    .service-type-btn {
+      background: linear-gradient(90deg, #ffaf7b 0%, #ffc3a0 100%);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-weight: bold;
+      font-size: 1.13rem;
+      padding: 18px 36px;
+      cursor: pointer;
+      box-shadow: 0 2px 10px #ffd6bc55;
+      transition: background .13s, color .13s;
+    }
+    .service-type-btn.active,
+    .service-type-btn:hover { background: linear-gradient(90deg, #f3706c 0%, #ffb8b8 100%); color: #fff;}
+    .service-note {color:#f3706c;font-size:1.08rem;margin:10px 0 16px 0;}
+    .child-detail-quran-row {
+      background: #fffdfa;
+      border-radius: 8px;
+      border: 1px solid #ffd6bc;
+      padding: 10px 12px 8px 12px;
+      margin-bottom: 8px;
+      min-width: 250px;
+      max-width: 315px;
+      flex: 1 1 300px;
+      box-sizing: border-box;
+      box-shadow: 0 1px 6px #ffd6bc55;
+      margin-right: 0;
+      margin-left: 0;
+    }
+    .child-detail-quran-label {color:#f3706c;font-weight:bold;margin-bottom:3px;display:block;}
+    .child-detail-quran-select { width:98%;border-radius:6px;padding:6px;margin-bottom:4px;border:1px solid #ffd6bc;}
+  
+    .service-type-picker {
+      display: flex; gap: 30px; justify-content: center; margin: 20px 0 20px 0;
+    }
+    .service-type-btn {
+      background: linear-gradient(90deg, #ffaf7b 0%, #ffc3a0 100%);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-weight: bold;
+      font-size: 1.13rem;
+      padding: 18px 36px;
+      cursor: pointer;
+      box-shadow: 0 2px 10px #ffd6bc55;
+      transition: background .13s, color .13s;
+    }
+    .service-type-btn.active,
+    .service-type-btn:hover { background: linear-gradient(90deg, #f3706c 0%, #ffb8b8 100%); color: #fff;}
+    .service-note {color:#f3706c;font-size:1.08rem;margin:10px 0 16px 0;}
+    .child-detail-quran-row {
+      background: #fffdfa;
+      border-radius: 8px;
+      border: 1px solid #ffd6bc;
+      padding: 10px 12px 8px 12px;
+      margin-bottom: 8px;
+      min-width: 250px;
+      max-width: 315px;
+      flex: 1 1 300px;
+      box-sizing: border-box;
+      box-shadow: 0 1px 6px #ffd6bc55;
+      margin-right: 0;
+      margin-left: 0;
+    }
+    .child-detail-quran-label {color:#f3706c;font-weight:bold;margin-bottom:3px;display:block;}
+    .child-detail-quran-select { width:98%;border-radius:6px;padding:6px;margin-bottom:4px;border:1px solid #ffd6bc;}
+    .service-inquiry-btn {
+      display: block;
+      margin: 12px auto 0 auto;
+      background: linear-gradient(90deg,#4fc1e8 0%,#43e97b 100%);
+      color: #fff;
+      font-size: 1.12rem;
+      font-family: 'El Messiri','Cairo','Tahoma',sans-serif;
+      border: none;
+      border-radius: 12px;
+      font-weight: bold;
+      padding: 14px 34px;
+      box-shadow: 0 2px 10px #b2ebc777;
+      cursor: pointer;
+      transition: background .18s, color .18s;
+      outline: none;
+      letter-spacing: 1px;
+    }
+    .service-inquiry-btn:hover, .service-inquiry-btn:focus {
+      background: linear-gradient(90deg,#21e2ad 0%,#4fc1e8 100%);
+      color: #fff;
+      box-shadow: 0 4px 14px #43e97b44;
+    }
+    /* استايل نافذة الاستعلام */
+    .service-inquiry-modal {
+      display: none;
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      background: rgba(0,0,0,0.33);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+    }
+    .service-inquiry-modal-box {
+      background: #fff;
+      border-radius: 18px;
+      padding: 34px 24px;
+      max-width: 600px;
+      width: 97vw;
+      margin: auto;
+      box-shadow: 0 4px 24px #ffb8b8aa;
+      text-align: right;
+      position: relative;
+      direction: rtl;
+      overflow-x: auto;
+      animation: fadeIn .3s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(.93);}
+      to   { opacity: 1; transform: scale(1);}
+    }
+    .service-inquiry-title {
+      color: #f3706c;
+      font-size: 1.18rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .service-inquiry-close-btn {
+      position: absolute;top:8px;left:8px;font-size:1.1rem;background:#ffe1d1;color:#ea4944;border:none;border-radius:8px;padding:4px 15px;cursor:pointer;font-weight:bold;
+    }
+    .service-inquiry-form input {
+      margin-bottom: 10px;
+      border-radius: 7px;
+      border: 1px solid #fcb69f;
+      padding: 7px;
+      width: 85%;
+      font-size: 1.08rem;
+      text-align: right;
+      background: #fffdfa;
+    }
+    .service-inquiry-form button {
+      background: linear-gradient(90deg,#ffaf7b 0%,#ffc3a0 100%);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 24px;
+      font-size: 1.02rem;
+      font-family: 'El Messiri','Cairo','Tahoma',sans-serif;
+      cursor: pointer;
+      font-weight:bold;
+    }
+    .service-inquiry-form button:hover {
+      background: linear-gradient(90deg,#f3706c 0%,#ffb8b8 100%);
+    }
+    .service-inquiry-results {
+      margin-top:16px;
+      min-height:60px;
+      text-align: right;
+    }
+    .inquiry-invoice-card {
+      background: #fffdfa;
+      border-radius: 12px;
+      border: 1.5px solid #ffd6bc;
+      box-shadow: 0 2px 8px #ffd6bc88;
+      margin-bottom: 13px;
+      padding: 13px 11px;
+      position: relative;
+      font-size: 1.01rem;
+    }
+    .inquiry-invoice-title {
+      color: #f3706c;
+      font-weight: bold;
+      font-size: 1.09rem;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .inquiry-invoice-btn {
+      color: #fff;
+      background: linear-gradient(90deg,#4fc1e8 0%,#43e97b 100%);
+      border: none; border-radius: 8px; font-size: .99rem; padding: 5px 13px;
+      margin-right: 8px; cursor: pointer; font-family: inherit; font-weight: bold;
+    }
+    .inquiry-invoice-btn:hover { background: linear-gradient(90deg,#21e2ad 0%,#4fc1e8 100%);}
+  </style>
+</head>
+<body class="bg">
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-brand">
+        <img src="logo.png" alt="شعار الحضانة" class="navbar-logo"/>
+        <span class="navbar-title">دار جيل الفرقــان</span>
+      </div>
+      <ul class="navbar-links">
+        <li><a href="index.html" class="navbar-link">تسجيل حضانة</a></li>
+        <li><a href="service-register.html" class="navbar-link active">خدمات الاستضافة والتحفيظ</a></li>
+        <li><a href="search.html" class="navbar-link">استعلام</a></li>
+        <li><a href="admin.html" class="navbar-link">لوحة التحكم</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="main-flex wizard-flex">
+    <div class="form-side">
+      <div class="container card wizard-container">
+        <img src="logo.png" class="nursery-logo" alt="شعار الحضانة" />
+        <h1 class="nursery-title">دار جيل الفرقــان</h1>
+        <p class="nursery-desc">برحمة القرآن نرعي قلوبهم الصغيرة</p>
+        <div id="wizardServiceSteps">
+          <!-- اختيار نوع الخدمة -->
+          <div class="wizard-step" id="serviceStep1">
+            <h2 class="section-title">اختر نوع التسجيل</h2>
+            <div class="service-type-picker">
+              <button type="button" class="service-type-btn" id="selectHostBtn">استضافة طفل</button>
+              <button type="button" class="service-type-btn" id="selectQuranBtn">تحفيظ القرآن</button>
+            </div>
+            <button type="button" class="service-inquiry-btn" id="openInquiryModal">استعلام عن الفواتير وطباعتها</button>
+          </div>
+          <!-- بيانات ولي الأمر -->
+          <div class="wizard-step" id="serviceStep2" style="display:none;">
+            <h2 class="section-title">بيانات ولي الأمر</h2>
+            <div class="form-group">
+              <label for="parentName">اسم ولي الأمر</label>
+              <input type="text" id="parentName" required />
+            </div>
+            <div class="form-group">
+              <label for="parentPhone">رقم الهاتف</label>
+              <input type="tel" id="parentPhone" required pattern="^01[0-2,5]{1}[0-9]{8}$" placeholder="مثال: 01012345678" />
+            </div>
+            <div class="wizard-nav">
+              <button type="button" class="btn prev-btn" id="backToType">السابق</button>
+              <button type="button" class="btn next-btn" id="toServiceStep3">التالي</button>
+            </div>
+          </div>
+          <!-- بيانات الأطفال -->
+          <div class="wizard-step" id="serviceStep3" style="display:none;">
+            <h2 class="section-title">بيانات الأطفال</h2>
+            <div id="childrenFields">
+              <div class="form-group child-group">
+                <label>اسم الطفل <span class="child-number">1</span></label>
+                <input type="text" name="childName[]" class="childName" required />
+              </div>
+            </div>
+            <button type="button" class="btn add-child-btn" id="addChildBtn" style="margin-bottom:12px;">إضافة طفل آخر</button>
+            <button type="button" class="btn remove-child-btn" id="removeChildBtn" style="background:#f3706c;color:#fff;display:none;margin-bottom:12px;">حذف آخر طفل</button>
+            <div class="wizard-nav">
+              <button type="button" class="btn prev-btn" id="backToServiceStep2">السابق</button>
+              <button type="button" class="btn next-btn" id="toServiceStep4">التالي</button>
+            </div>
+          </div>
+          <!-- اختيار موعد التحفيظ لكل طفل إذا النوع تحفيظ -->
+          <div class="wizard-step" id="serviceStep4" style="display:none;">
+            <h2 class="section-title">تفاصيل التسجيل</h2>
+            <div id="typeDetailsHost" style="display:none;">
+              <div class="service-note">استضافة الطفل من الساعة <b>1 ظهرًا</b> حتى <b>4 عصرًا</b> بمبلغ <b>300 جنيه شهريًا</b></div>
+            </div>
+            <div id="typeDetailsQuran" style="display:none;">
+              <div class="form-group">
+                <div id="quranChildrenTimes"></div>
+              </div>
+              <div class="service-note">رسوم التحفيظ <b>150 جنيه شهريًا</b></div>
+            </div>
+            <div class="wizard-nav">
+              <button type="button" class="btn prev-btn" id="backToServiceStep3">السابق</button>
+              <button type="button" class="btn next-btn" id="toServiceStep5">التالي</button>
+            </div>
+          </div>
+          <!-- مراجعة ومعاينة الإيصال -->
+          <div class="wizard-step" id="serviceStep5" style="display:none;">
+            <h2 class="section-title">مراجعة البيانات ومعاينة الإيصال</h2>
+            <div id="reviewData" class="review-box"></div>
+            <div class="wizard-nav">
+              <button type="button" class="btn prev-btn" id="backToServiceStep4">السابق</button>
+              <button type="button" class="btn" id="submitServiceInvoiceBtn">إصدار الإيصال</button>
+              <div id="invoiceError" style="color:red;font-size:.97rem;margin-top:7px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="preview-side hide-on-mobile">
+      <div class="invoice-preview-title">
+        <span>معاينة الإيصال</span>
+      </div>
+      <div class="invoice-mini-card" id="sideLiveInvoice"></div>
+    </div>
+  </div>
+
+  <!-- نافذة الاستعلام -->
+  <div class="service-inquiry-modal" id="serviceInquiryModal">
+    <div class="service-inquiry-modal-box">
+      <button class="service-inquiry-close-btn" onclick="closeServiceInquiryModal()">إغلاق</button>
+      <div class="service-inquiry-title">استعلام عن فواتير الخدمات وطباعتها</div>
+      <form class="service-inquiry-form" id="serviceInquiryForm" autocomplete="off" onsubmit="event.preventDefault();fetchServiceInvoices();">
+        <input type="text" id="serviceInquiryInput" placeholder="اكتب اسم ولي الأمر أو اسم طفل..." required />
+        <button type="submit">بحث</button>
+      </form>
+      <div class="service-inquiry-results" id="serviceInquiryResults"></div>
+    </div>
+  </div>
+
+
+  <footer class="footer">
+    <div class="footer-content">
+      <span>جميع الحقوق محفوظة &copy; زياد حجاجي <span id="footer-year"></span></span>
+      <br/>
+      <span class="footer-dev">برمجة وتطوير زياد حجاجي</span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+  </script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script>
+    const HOST_FEE = 300;
+    const QURAN_FEE = 150;
+    let selectedType = null;
+
+    function showServiceStep(id) {
+      document.querySelectorAll('.wizard-step').forEach(step => step.style.display = 'none');
+      const el = document.getElementById(id);
+      if (el) el.style.display = '';
+      if(id==="serviceStep5") renderServiceReview();
+      renderMiniInvoiceService('sideLiveInvoice');
+    }
+
+    document.getElementById('selectHostBtn').onclick = function() {
+      selectedType = "host";
+      document.getElementById('selectHostBtn').classList.add('active');
+      document.getElementById('selectQuranBtn').classList.remove('active');
+      setTimeout(()=>showServiceStep('serviceStep2'), 300);
+    };
+    document.getElementById('selectQuranBtn').onclick = function() {
+      selectedType = "quran";
+      document.getElementById('selectQuranBtn').classList.add('active');
+      document.getElementById('selectHostBtn').classList.remove('active');
+      setTimeout(()=>showServiceStep('serviceStep2'), 300);
+    };
+    document.getElementById('backToType').onclick = function() { showServiceStep('serviceStep1'); };
+    document.getElementById('toServiceStep3').onclick = function() {
+      if (!document.getElementById('parentName').value.trim() || !document.getElementById('parentPhone').value.trim()) {
+        alert('يرجى إدخال اسم ولي الأمر ورقم الهاتف');
+        return;
+      }
+      showServiceStep('serviceStep3');
+    };
+    document.getElementById('backToServiceStep2').onclick = function() { showServiceStep('serviceStep2'); };
+
+    function triggerQuranTimesRedraw() {
+      if(selectedType === "quran" && document.getElementById('typeDetailsQuran').style.display !== 'none') {
+        renderQuranChildrenTimes();
+      }
+    }
+
+    function addChildListenersForQuranTimes() {
+      Array.from(document.querySelectorAll('.childName')).forEach(inp => {
+        inp.addEventListener('input', triggerQuranTimesRedraw);
+      });
+    }
+    
+    document.getElementById('toServiceStep4').onclick = function() {
+      let valid = true;
+      document.querySelectorAll('.childName').forEach(input => {
+        if (!input.value.trim()) valid = false;
+      });
+      if (!valid) { alert('يرجى إدخال أسماء جميع الأطفال'); return; }
+      showServiceStep('serviceStep4');
+      document.getElementById('typeDetailsHost').style.display = selectedType === "host" ? '' : 'none';
+      document.getElementById('typeDetailsQuran').style.display = selectedType === "quran" ? '' : 'none';
+      if(selectedType === "quran") renderQuranChildrenTimes();
+      addChildListenersForQuranTimes();
+    };
+    document.getElementById('backToServiceStep3').onclick = function() { showServiceStep('serviceStep3'); };
+    document.getElementById('toServiceStep5').onclick = function() {
+      if(selectedType==="quran") {
+        let ok = true;
+        document.querySelectorAll('.quran-child-time-select').forEach(sel=>{
+          if(!sel.value) ok = false;
+        });
+        if(!ok) { alert('يرجى اختيار موعد التحفيظ لكل طفل'); return; }
+      }
+      showServiceStep('serviceStep5');
+    };
+    document.getElementById('backToServiceStep4').onclick = function() { showServiceStep('serviceStep4'); };
+
+    document.getElementById('addChildBtn').onclick = function() {
+      const childrenFields = document.getElementById('childrenFields');
+      const childCount = childrenFields.querySelectorAll('.child-group').length;
+      const div = document.createElement('div');
+      div.className = 'form-group child-group';
+      div.innerHTML = `
+        <label>اسم الطفل <span class="child-number">${childCount+1}</span></label>
+        <input type="text" name="childName[]" class="childName" required />
+      `;
+      childrenFields.appendChild(div);
+      document.getElementById('removeChildBtn').style.display = (childCount+1 > 1) ? 'inline-block' : 'none';
+      addChildListenersForQuranTimes();
+      triggerQuranTimesRedraw();
+    };
+    document.getElementById('removeChildBtn').onclick = function() {
+      const childrenFields = document.getElementById('childrenFields');
+      const childGroups = childrenFields.querySelectorAll('.child-group');
+      if (childGroups.length > 1) {
+        childrenFields.removeChild(childGroups[childGroups.length-1]);
+        document.getElementById('removeChildBtn').style.display = (childGroups.length-1 > 1) ? 'inline-block' : 'none';
+        triggerQuranTimesRedraw();
+      }
+    };
+
+    function renderQuranChildrenTimes() {
+      const childNames = Array.from(document.querySelectorAll('.childName')).map(i=>i.value.trim());
+      const quranDiv = document.getElementById('quranChildrenTimes');
+      quranDiv.innerHTML = "";
+      childNames.forEach((name, idx) => {
+        quranDiv.innerHTML += `
+          <div class="child-detail-quran-row">
+            <label class="child-detail-quran-label">موعد التحفيظ للطفل (${name || (idx+1)})</label>
+            <select class="child-detail-quran-select quran-child-time-select" id="childQuranTime_${idx}" required>
+              <option value="">اختر الموعد</option>
+              <option value="1to4">1 ظهراً - 4 عصراً</option>
+              <option value="5to8">5 مساءً - 8 مساءً</option>
+            </select>
+          </div>
+        `;
+      });
+    }
+
+    function renderServiceReview() {
+      const parentName = document.getElementById('parentName').value.trim();
+      const parentPhone = document.getElementById('parentPhone').value.trim();
+      const childNames = Array.from(document.querySelectorAll('.childName')).map(i=>i.value.trim());
+      let children = [];
+      let serviceDesc = "";
+      let fee = 0;
+      if(selectedType==="host") {
+        serviceDesc = "استضافة الطفل (1 ظهراً - 4 عصراً)";
+        fee = HOST_FEE;
+        children = childNames.map(name => ({ name, quranTime: "" }));
+      } else if(selectedType==="quran") {
+        fee = QURAN_FEE;
+        children = childNames.map((name, idx) => {
+          let qVal = document.getElementById('childQuranTime_'+idx)?.value;
+          let qText = qVal==="1to4" ? "1 ظهراً - 4 عصراً" : (qVal==="5to8" ? "5 مساءً - 8 مساءً" : "");
+          return { name, quranTime: qText };
+        });
+        serviceDesc = "تحفيظ القرآن";
+      }
+      let total = fee * children.length;
+      let reviewHtml = `<div><strong>اسم ولي الأمر: </strong> ${parentName}</div>`;
+      reviewHtml += `<div><strong>رقم الهاتف: </strong> ${parentPhone}</div>`;
+      reviewHtml += `<div><strong>نوع الخدمة:</strong> ${serviceDesc}</div>`;
+      reviewHtml += `<div><strong>عدد الأطفال:</strong> ${children.length}</div>`;
+      reviewHtml += `<ol>`;
+      children.forEach((child, idx) => {
+        reviewHtml += `<li>
+          <div>اسم الطفل: <strong>${child.name}</strong></div>
+          <div>نوع الخدمة: ${serviceDesc}</div>
+          ${selectedType==="quran"? `<div>موعد التحفيظ: ${child.quranTime}</div>` : ""}
+          <div>الرسوم الشهرية: ${fee} جنيه</div>
+        </li>`;
+      });
+      reviewHtml += `</ol>`;
+      reviewHtml += `<div style="font-size:1.14rem;font-weight:bold;border-top:1px dashed #ffa;padding-top:8px;margin-top:7px;">إجمالي الفاتورة: ${total} جنيه</div>`;
+      document.getElementById('reviewData').innerHTML = reviewHtml;
+      renderMiniInvoiceService('sideLiveInvoice');
+    }
+
+    function renderMiniInvoiceService(targetId) {
+      const parentName = document.getElementById('parentName')?.value.trim() || '';
+      const parentPhone = document.getElementById('parentPhone')?.value.trim() || '';
+      let childNames = [];
+      if (document.getElementById('childrenFields')) {
+        childNames = Array.from(document.getElementById('childrenFields').querySelectorAll('.childName')).map(i=>i.value.trim());
+      }
+      let children = [];
+      let serviceDesc = "";
+      let fee = 0;
+      if(selectedType==="host") {
+        serviceDesc = "استضافة الطفل (1 ظهراً - 4 عصراً)";
+        fee = HOST_FEE;
+        children = childNames.map(name => ({ name, quranTime: "" }));
+      } else if(selectedType==="quran") {
+        fee = QURAN_FEE;
+        children = childNames.map((name, idx) => {
+          let qVal = document.getElementById('childQuranTime_'+idx)?.value;
+          let qText = qVal==="1to4" ? "1 ظهراً - 4 عصراً" : (qVal==="5to8" ? "5 مساءً - 8 مساءً" : "");
+          return { name, quranTime: qText };
+        });
+        serviceDesc = "تحفيظ القرآن";
+      }
+      let total = fee * children.length;
+      let html = `
+        <div class="mini-header">
+          <img src="logo.png" class="mini-logo" alt="شعار الحضانة"/>
+          <div>
+            <span class="mini-title">دار جيـــل الفرقـــان</span>
+            <span class="mini-desc">برحمة القرآن نرعي قلوبهم الصغيرة</span>
+          </div>
+        </div>
+        <hr/>
+        <div class="mini-content">
+          <div><b>ولي الأمر:</b> ${parentName}</div>
+          <div><b>رقم الهاتف:</b> ${parentPhone}</div>
+          <div><b>نوع الخدمة:</b> ${serviceDesc}</div>
+          <div><b>عدد الأطفال:</b> ${children.length}</div>
+          <table>
+            <tr>
+              <th>اسم الطفل</th>
+              ${selectedType==="quran"?'<th>موعد التحفيظ</th>':''}
+              <th>نوع الخدمة</th>
+              <th>الرسوم الشهرية</th>
+            </tr>
+            ${
+              children.map(c => `<tr>
+                <td>${c.name}</td>
+                ${selectedType==="quran"?`<td>${c.quranTime}</td>`:""}
+                <td>${serviceDesc}</td>
+                <td>${fee} جنيه</td>
+              </tr>`).join('')
+            }
+          </table>
+          <div class="mini-total">الإجمالي: ${total} جنيه</div>
+        </div>
+      `;
+      if (document.getElementById(targetId))
+        document.getElementById(targetId).innerHTML = html;
+    }
+
+    document.getElementById('submitServiceInvoiceBtn').onclick = async function() {
+      document.getElementById('invoiceError').textContent = '';
+      try {
+        const parentName = document.getElementById('parentName').value.trim();
+        const parentPhone = document.getElementById('parentPhone').value.trim();
+        if (!parentName) {
+          document.getElementById('invoiceError').textContent = "يجب كتابة اسم ولي الأمر";
+          return;
+        }
+        let childNames = Array.from(document.querySelectorAll('.childName')).map(i=>i.value.trim());
+        let children = [];
+        let serviceDesc = "";
+        let fee = 0;
+        if(selectedType==="host") {
+          serviceDesc = "استضافة الطفل (1 ظهراً - 4 عصراً)";
+          fee = HOST_FEE;
+          children = childNames.map(name => ({ name, quranTime: "" }));
+        } else if(selectedType==="quran") {
+          fee = QURAN_FEE;
+          children = childNames.map((name, idx) => {
+            let qVal = document.getElementById('childQuranTime_'+idx)?.value;
+            let qText = qVal==="1to4" ? "1 ظهراً - 4 عصراً" : (qVal==="5to8" ? "5 مساءً - 8 مساءً" : "");
+            return { name, quranTime: qText };
+          });
+          serviceDesc = "تحفيظ القرآن";
+        }
+        let total = fee * children.length;
+
+        // مفتاح حفظ الفاتورة باسم ولي الأمر كاملا
+        let key = parentName.replace(/[.#$\[\]]/g,'').replace(/\s+/g,'_');
+        const refAll = firebase.database().ref('service_invoices');
+        let exists = false;
+        let tryCount = 0;
+        let origKey = key;
+        do {
+          // eslint-disable-next-line no-await-in-loop
+          let snap = await refAll.child(key).get();
+          exists = snap.exists();
+          if (exists) {
+            key = origKey + "_" + Math.floor(Math.random()*1000);
+            tryCount++;
+            if (tryCount > 10) break;
+          }
+        } while (exists);
+
+        let invoiceData = {
+          parentName,
+          parentPhone,
+          children: children.map(child => ({
+            ...child,
+            serviceType: selectedType,
+            serviceDesc: serviceDesc,
+            quranTime: selectedType==="quran" ? child.quranTime : "",
+            fee: fee,
+            total: fee
+          })),
+          total,
+          date: new Date().toLocaleDateString('ar-EG'),
+          nursery: "دار جيـــل الفرقـــان",
+          type: selectedType,
+          serviceDesc: serviceDesc,
+          paidAmount: 0,
+          remainingAmount: total,
+          installmentsEnable: false,
+          invoiceNumber: await getNextServiceInvoiceNumberUnique()
+        };
+        await refAll.child(key).set(invoiceData);
+        window.location.href = `service-invoice.html?id=${key}`;
+      } catch (err) {
+        document.getElementById('invoiceError').textContent = "حدث خطأ في إصدار الإيصال. يرجى المحاولة مرة أخرى.";
+      }
+    };
+
+    async function getNextServiceInvoiceNumberUnique() {
+      const ref = firebase.database().ref('settings/serviceInvoiceNumber');
+      let invoiceNumber;
+      await ref.transaction(current => {
+        let val = (typeof current === 'number' && current >= 701) ? current : 701;
+        invoiceNumber = val;
+        return val + 1;
+      });
+      const invoicesRef = firebase.database().ref('service_invoices');
+      let tryCount = 0;
+      while (true) {
+        const snap = await invoicesRef.orderByChild('invoiceNumber').equalTo(invoiceNumber).once('value');
+        if (!snap.exists()) break;
+        invoiceNumber++;
+        tryCount++;
+        if (tryCount > 20) {
+          throw new Error("حدث خطأ في توليد رقم الإيصال الفريد");
+        }
+      }
+      await ref.set(invoiceNumber+1);
+      return invoiceNumber;
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      showServiceStep('serviceStep1');
+      renderMiniInvoiceService('sideLiveInvoice');
+    });
+
+
+    // === كود الاستعلام عن الفواتير وطباعتها ===
+    // فتح نافذة الاستعلام
+    document.getElementById('openInquiryModal').onclick = function() {
+      document.getElementById('serviceInquiryModal').style.display = 'flex';
+      document.getElementById('serviceInquiryInput').value = "";
+      document.getElementById('serviceInquiryResults').innerHTML = "";
+      setTimeout(() => {document.getElementById('serviceInquiryInput').focus();}, 200);
+    };
+    function closeServiceInquiryModal() {
+      document.getElementById('serviceInquiryModal').style.display = 'none';
+    }
+    // البحث في فواتير الخدمات
+    async function fetchServiceInvoices() {
+      const term = document.getElementById('serviceInquiryInput').value.trim().toLowerCase();
+      const resultsDiv = document.getElementById('serviceInquiryResults');
+      resultsDiv.innerHTML = "<div style='color:#fa8e48;margin:11px 0'>جاري البحث...</div>";
+      if(term.length === 0) {
+        resultsDiv.innerHTML = "<div style='color:#b38b5f;'>يرجى كتابة اسم ولي الأمر أو اسم طفل للبحث</div>";
+        return;
+      }
+      try {
+        const ref = firebase.database().ref('service_invoices');
+        const snapshot = await ref.once('value');
+        const all = [];
+        snapshot.forEach(child => {
+          const val = child.val();
+          val._key = child.key;
+          all.push(val);
+        });
+        let results = all.filter(inv =>
+          (inv.parentName && inv.parentName.toLowerCase().includes(term)) ||
+          (inv.children && Array.isArray(inv.children) && inv.children.some(child => child.name && child.name.toLowerCase().includes(term)))
+        );
+        if(results.length === 0) {
+          resultsDiv.innerHTML = "<div style='color:#f3706c;font-weight:bold;'>لا يوجد نتائج مطابقة</div>";
+          return;
+        }
+        resultsDiv.innerHTML = results.map(inv => `
+          <div class="inquiry-invoice-card">
+            <div class="inquiry-invoice-title">
+              فاتورة #${inv.invoiceNumber||""}
+              <button type="button" class="inquiry-invoice-btn" onclick="window.open('service-invoice.html?id=${inv._key}','_blank')">عرض/طباعة الإيصال</button>
+            </div>
+            <div>اسم ولي الأمر: <b>${inv.parentName||""}</b></div>
+            <div>نوع الخدمة: <b>${inv.serviceDesc||inv.type||""}</b></div>
+            <div>عدد الأطفال: ${(inv.children||[]).length}</div>
+            <div>تاريخ التسجيل: ${inv.date||""}</div>
+          </div>
+        `).join('');
+      } catch(err) {
+        resultsDiv.innerHTML = "<div style='color:red;font-weight:bold;'>حدث خطأ في البحث، يرجى إعادة المحاولة</div>";
+      }
+    }
+    
+
+
+    // تعطيل الزر الأيمن
+document.addEventListener("contextmenu", function (e) {
+  e.preventDefault();
+});
+
+// تعطيل اختصارات F12 و Ctrl+Shift+I و Ctrl+Shift+J و Ctrl+U
+document.addEventListener("keydown", function (e) {
+  if (e.key === "F12" || 
+      (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "J")) || 
+      (e.ctrlKey && e.key === "U")) {
+      e.preventDefault();
+  }
+});
+  </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>جيـــل الفرقـــان</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="icon" type="image/png" href="logo.png">
+</head>
+<body class="bg">
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-brand">
+        <img src="logo.png" alt="شعار الحضانة" class="navbar-logo"/>
+        <span class="navbar-title">دار جيـــل الفرقـــان</span>
+      </div>
+      <ul class="navbar-links">
+        <li><a href="index.html" class="navbar-link active">تسجيل حضانة</a></li>
+        <li><a href="service-register.html" class="navbar-link">خدمات الاستضافة والتحفيظ</a></li>
+        <li><a href="search.html" class="navbar-link">استعلام</a></li>
+        <li><a href="admin.html" class="navbar-link">لوحة التحكم</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="main-flex wizard-flex">
+    <div class="form-side">
+      <div class="container card wizard-container">
+        <img src="logo.png" class="nursery-logo" alt="شعار الحضانة" />
+        <h1 class="nursery-title">دار جيـــل الفرقـــان</h1>
+        <p class="nursery-desc">برحمة القرآن نرعي قلوبهم الصغيرة</p>
+        <div id="wizardSteps">
+            <div class="wizard-step" id="step1">
+              <h2 class="section-title">بيانات ولي الأمر</h2>
+              <div class="form-group">
+                <label for="parentName">اسم ولي الأمر</label>
+                <input type="text" id="parentName" required />
+              </div>
+              <div class="form-group">
+                <label for="parentPhone">رقم الهاتف</label>
+                <input type="tel" id="parentPhone" required pattern="^01[0-2,5]{1}[0-9]{8}$" placeholder="مثال: 01012345678" />
+              </div>
+              <button type="button" class="btn next-btn" id="toStep2">التالي</button>
+            </div>
+            <div class="wizard-step" id="step2" style="display:none;">
+              <h2 class="section-title">بيانات الأطفال</h2>
+              <div id="childrenFields">
+                <div class="form-group child-group">
+                  <label>اسم الطفل <span class="child-number">1</span></label>
+                  <input type="text" name="childName[]" class="childName" required />
+                </div>
+              </div>
+              <button type="button" class="btn add-child-btn" id="addChildBtn" style="margin-bottom:12px;">إضافة طفل آخر</button>
+              <button type="button" class="btn remove-child-btn" id="removeChildBtn" style="background:#f3706c;color:#fff;display:none;margin-bottom:12px;">حذف آخر طفل</button>
+              <div class="wizard-nav">
+                <button type="button" class="btn prev-btn" id="backToStep1">السابق</button>
+                <button type="button" class="btn next-btn" id="toStep3">التالي</button>
+              </div>
+            </div>
+            <div class="wizard-step" id="step3" style="display:none;">
+              <h2 class="section-title">تفاصيل الدراسة والمصروفات</h2>
+              <div id="childrenDetailsFields"></div>
+              <div class="wizard-nav">
+                <button type="button" class="btn prev-btn" id="backToStep2">السابق</button>
+                <button type="button" class="btn next-btn" id="toStep4">التالي</button>
+              </div>
+            </div>
+            <div class="wizard-step" id="step4" style="display:none;">
+              <h2 class="section-title">مراجعة البيانات ومعاينة الإيصال</h2>
+              <div id="reviewData" class="review-box"></div>
+              <div class="form-group">
+                <label for="invoiceNote">ملاحظات إضافية (اختياري)</label>
+                <textarea id="invoiceNote" rows="2" placeholder="يمكن كتابة أي ملاحظات أو تفاصيل إضافية هنا"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="paidAmount">المبلغ المدفوع الآن</label>
+                <input type="number" id="paidAmount" min="0" value="0" />
+              </div>
+              <div class="form-group">
+                <label>
+                  <input type="checkbox" id="installmentsEnable" style="width:auto;display:inline-block;" />
+                  تفعيل التقسيط لباقي المبلغ
+                </label>
+              </div>
+              <div id="installmentFields" style="display:none;">
+                <div class="form-group">
+                  <label for="installmentMonths">عدد الأقساط</label>
+                  <input type="number" id="installmentMonths" min="1" max="24" value="1" />
+                </div>
+                <div id="manualInstallmentsContainer"></div>
+              </div>
+              <div class="invoice-mini-preview-title">معاينة الإيصال</div>
+              <div class="invoice-mini-card" id="liveInvoice"></div>
+              <div class="wizard-nav">
+                <button type="button" class="btn prev-btn" id="backToStep3">السابق</button>
+                <button type="button" class="btn" id="submitInvoiceBtn">إصدار الفاتورة</button>
+                <div id="invoiceError" style="color:red;font-size:.97rem;margin-top:7px;"></div>
+              </div>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="preview-side hide-on-mobile">
+      <div class="invoice-preview-title">
+        <span>معاينة الإيصال</span>
+      </div>
+      <div class="invoice-mini-card" id="sideLiveInvoice"></div>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="footer-content">
+      <span>جميع الحقوق محفوظة &copy; زياد حجاجي <span id="footer-year"></span></span>
+      <br/>
+      <span class="footer-dev">برمجة وتطوير زياد حجاجي</span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+  </script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
