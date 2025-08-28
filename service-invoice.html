@@ -190,12 +190,22 @@
       margin-bottom: 5px;
       font-size: 1.06rem;
     }
+    .footer-invoice {
+      text-align: center;
+      margin-top: 250px;
+      border-top: 1px solid #ddd;
+      padding-top: 10px;
+      font-size: 0.95rem;
+      color: #555;
+      page-break-inside: avoid;
+    }
     @media print {
       @page { size: A4; margin: 10mm;}
       html, body { width:auto!important;height:auto!important;overflow:visible!important;}
       .a4-invoice-container { width:auto!important;min-height:auto!important;max-height:none!important;box-shadow:none!important;border-radius:0!important;background:#fff!important;padding:0!important;margin:0!important;}
       .invoice-card.a4-invoice { box-shadow:none!important;border-radius:0!important;background:#fff!important;padding:0!important;}
-      .invoice-content, table, .invoice-footer { page-break-inside: avoid !important; }
+      .invoice-content, table, .invoice-footer, .footer-invoice { page-break-inside: avoid !important; }
+      nav, .navbar, .print-btn, .register-btn { display:none !important; }
     }
     .print-btn {
       background: linear-gradient(90deg, #ffaf7b 0%, #ffc3a0 100%);
@@ -256,15 +266,16 @@
       <div class="invoice-meta-block" id="invoiceMetaBlock"></div>
       <div class="invoice-content" id="invoiceData"></div>
       <div id="footerSignatureArea"></div>
+
+      <!-- ✅ الفوتر داخل الفاتورة -->
+      <div class="footer-invoice">
+        <span>جميع الحقوق محفوظة &copy; زياد حجاجي <span id="footer-year"></span></span>
+        <br/>
+        <span class="footer-dev">برمجة وتطوير زياد حجاجي</span>
+      </div>
     </div>
   </div>
-  <footer class="footer">
-    <div class="footer-content">
-      <span>جميع الحقوق محفوظة &copy; زياد حجاجي <span id="footer-year"></span></span>
-      <br/>
-      <span class="footer-dev">برمجة وتطوير زياد حجاجي</span>
-    </div>
-  </footer>
+
   <script>
     document.getElementById('footer-year').textContent = new Date().getFullYear();
 
@@ -279,7 +290,6 @@
       return val || "";
     }
 
-    // جلب بيانات الإيصال من قاعدة البيانات
     async function getInvoiceData(invoiceId) {
       const ref = firebase.database().ref('service_invoices/' + invoiceId);
       const snapshot = await ref.once('value');
@@ -318,7 +328,6 @@
       `;
       document.getElementById('invoiceMetaBlock').innerHTML = metaHtml;
 
-      // جدول الأطفال والخدمة
       let html = `
         <table>
           <tr>
@@ -351,11 +360,11 @@
       document.getElementById('footerSignatureArea').innerHTML = `
         <div style="height:18px;"></div>
         <div class="invoice-footer no-border-footer">
-          <div class="manager-signature">
+          <div class="manager-signature" style="margin-right: 60px">
             <span class="signature-label">توقيع المدير:</span>
             <div class="signature-line"></div>
           </div>
-          <div class="nursery-stamp">
+          <div class="nursery-stamp" style="margin-left: 100px">
             <span class="stamp-label">الختم:</span>
           </div>
         </div>
@@ -363,7 +372,6 @@
     }
 
     window.addEventListener('DOMContentLoaded', async function() {
-      // جلب id من الرابط
       const params = new URLSearchParams(window.location.search);
       const invoiceId = params.get('id');
       if (!invoiceId) {
@@ -378,20 +386,16 @@
       renderInvoice(invoice);
     });
 
-
-    // تعطيل الزر الأيمن
-document.addEventListener("contextmenu", function (e) {
-  e.preventDefault();
-});
-
-// تعطيل اختصارات F12 و Ctrl+Shift+I و Ctrl+Shift+J و Ctrl+U
-document.addEventListener("keydown", function (e) {
-  if (e.key === "F12" || 
-      (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "J")) || 
-      (e.ctrlKey && e.key === "U")) {
+    document.addEventListener("contextmenu", function (e) {
       e.preventDefault();
-  }
-});
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "F12" || 
+          (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "J")) || 
+          (e.ctrlKey && e.key === "U")) {
+          e.preventDefault();
+      }
+    });
   </script>
   <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
